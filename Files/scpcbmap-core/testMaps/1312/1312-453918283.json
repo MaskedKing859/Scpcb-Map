@@ -1,0 +1,622 @@
+{
+    "seedString": "",
+    "seedValue": 453918283,
+    "state106": 16,
+    "angle": 175,
+    "loadingScreen": "Mobile Task Forces",
+    "rooms": [
+        {
+            "name": "room079",
+            "x": 2,
+            "y": 7,
+            "angle": 90
+        },
+        {
+            "name": "room2ccont",
+            "x": 3,
+            "y": 5,
+            "angle": 90,
+            "overlaps": "3-6,4-4"
+        },
+        {
+            "name": "checkpoint2",
+            "x": 3,
+            "y": 6,
+            "angle": 0,
+            "overlaps": "3-5"
+        },
+        {
+            "name": "room966",
+            "x": 3,
+            "y": 7,
+            "angle": 270
+        },
+        {
+            "name": "tunnel2",
+            "x": 3,
+            "y": 8,
+            "angle": 0
+        },
+        {
+            "name": "room3pit",
+            "x": 3,
+            "y": 9,
+            "angle": 90
+        },
+        {
+            "name": "room2tesla_hcz",
+            "x": 3,
+            "y": 10,
+            "angle": 0
+        },
+        {
+            "name": "room2pit",
+            "x": 3,
+            "y": 11,
+            "angle": 180
+        },
+        {
+            "name": "checkpoint1",
+            "x": 3,
+            "y": 12,
+            "angle": 0
+        },
+        {
+            "name": "room1162",
+            "x": 3,
+            "y": 13,
+            "angle": 0
+        },
+        {
+            "name": "exit1",
+            "x": 4,
+            "y": 1,
+            "angle": 180
+        },
+        {
+            "name": "room2poffices2",
+            "x": 4,
+            "y": 2,
+            "angle": 0
+        },
+        {
+            "name": "room2offices4",
+            "x": 4,
+            "y": 3,
+            "angle": 0
+        },
+        {
+            "name": "room2toilets",
+            "x": 4,
+            "y": 4,
+            "angle": 0,
+            "overlaps": "3-5,4-5"
+        },
+        {
+            "name": "room3gw",
+            "x": 4,
+            "y": 5,
+            "angle": 0,
+            "overlaps": "4-4"
+        },
+        {
+            "name": "room049",
+            "x": 4,
+            "y": 9,
+            "angle": 270
+        },
+        {
+            "name": "room3",
+            "x": 4,
+            "y": 13,
+            "angle": 180
+        },
+        {
+            "name": "room1archive",
+            "x": 4,
+            "y": 14,
+            "angle": 0
+        },
+        {
+            "name": "914",
+            "x": 4,
+            "y": 16,
+            "angle": 90
+        },
+        {
+            "name": "room3z3",
+            "x": 5,
+            "y": 5,
+            "angle": 180
+        },
+        {
+            "name": "checkpoint2",
+            "x": 5,
+            "y": 6,
+            "angle": 0
+        },
+        {
+            "name": "room3tunnel",
+            "x": 5,
+            "y": 7,
+            "angle": 90
+        },
+        {
+            "name": "room2pipes2",
+            "x": 5,
+            "y": 8,
+            "angle": 180
+        },
+        {
+            "name": "room4tunnels",
+            "x": 5,
+            "y": 9,
+            "angle": 0
+        },
+        {
+            "name": "room2tunnel",
+            "x": 5,
+            "y": 10,
+            "angle": 180
+        },
+        {
+            "name": "room2pipes2",
+            "x": 5,
+            "y": 11,
+            "angle": 180
+        },
+        {
+            "name": "checkpoint1",
+            "x": 5,
+            "y": 12,
+            "angle": 0
+        },
+        {
+            "name": "room3_2",
+            "x": 5,
+            "y": 13,
+            "angle": 0
+        },
+        {
+            "name": "room2closets",
+            "x": 5,
+            "y": 16,
+            "angle": 270
+        },
+        {
+            "name": "endroom",
+            "x": 6,
+            "y": 3,
+            "angle": 180
+        },
+        {
+            "name": "room2cafeteria",
+            "x": 6,
+            "y": 4,
+            "angle": 180
+        },
+        {
+            "name": "room3servers",
+            "x": 6,
+            "y": 5,
+            "angle": 0
+        },
+        {
+            "name": "008",
+            "x": 6,
+            "y": 7,
+            "angle": 270
+        },
+        {
+            "name": "tunnel",
+            "x": 6,
+            "y": 9,
+            "angle": 270
+        },
+        {
+            "name": "room3storage",
+            "x": 6,
+            "y": 13,
+            "angle": 180
+        },
+        {
+            "name": "room205",
+            "x": 6,
+            "y": 14,
+            "angle": 0
+        },
+        {
+            "name": "room2testroom2",
+            "x": 6,
+            "y": 16,
+            "angle": 270
+        },
+        {
+            "name": "room2sroom",
+            "x": 7,
+            "y": 5,
+            "angle": 90
+        },
+        {
+            "name": "room035",
+            "x": 7,
+            "y": 8,
+            "angle": 180
+        },
+        {
+            "name": "room4tunnels",
+            "x": 7,
+            "y": 9,
+            "angle": 0
+        },
+        {
+            "name": "room2pipes",
+            "x": 7,
+            "y": 10,
+            "angle": 180
+        },
+        {
+            "name": "room2nuke",
+            "x": 7,
+            "y": 11,
+            "angle": 0
+        },
+        {
+            "name": "checkpoint1",
+            "x": 7,
+            "y": 12,
+            "angle": 0
+        },
+        {
+            "name": "room3_2",
+            "x": 7,
+            "y": 13,
+            "angle": 0
+        },
+        {
+            "name": "room2scps",
+            "x": 7,
+            "y": 16,
+            "angle": 90
+        },
+        {
+            "name": "endroom",
+            "x": 8,
+            "y": 4,
+            "angle": 180
+        },
+        {
+            "name": "room3z3",
+            "x": 8,
+            "y": 5,
+            "angle": 0
+        },
+        {
+            "name": "coffin",
+            "x": 8,
+            "y": 7,
+            "angle": 90
+        },
+        {
+            "name": "room2tesla_hcz",
+            "x": 8,
+            "y": 9,
+            "angle": 90
+        },
+        {
+            "name": "room2",
+            "x": 8,
+            "y": 13,
+            "angle": 90
+        },
+        {
+            "name": "room2storage",
+            "x": 8,
+            "y": 16,
+            "angle": 270
+        },
+        {
+            "name": "room3offices",
+            "x": 9,
+            "y": 5,
+            "angle": 180
+        },
+        {
+            "name": "checkpoint2",
+            "x": 9,
+            "y": 6,
+            "angle": 0
+        },
+        {
+            "name": "room3pit",
+            "x": 9,
+            "y": 7,
+            "angle": 270
+        },
+        {
+            "name": "room2pipes",
+            "x": 9,
+            "y": 8,
+            "angle": 0
+        },
+        {
+            "name": "room3z2",
+            "x": 9,
+            "y": 9,
+            "angle": 0
+        },
+        {
+            "name": "room2elevator",
+            "x": 9,
+            "y": 13,
+            "angle": 90
+        },
+        {
+            "name": "room3_2",
+            "x": 9,
+            "y": 16,
+            "angle": 180
+        },
+        {
+            "name": "start",
+            "x": 9,
+            "y": 17,
+            "angle": 0,
+            "overlaps": "12-17"
+        },
+        {
+            "name": "endroom",
+            "x": 10,
+            "y": 2,
+            "angle": 180
+        },
+        {
+            "name": "room860",
+            "x": 10,
+            "y": 3,
+            "angle": 180
+        },
+        {
+            "name": "room2servers2",
+            "x": 10,
+            "y": 4,
+            "angle": 0
+        },
+        {
+            "name": "room3servers2",
+            "x": 10,
+            "y": 5,
+            "angle": 0
+        },
+        {
+            "name": "room2pit",
+            "x": 10,
+            "y": 9,
+            "angle": 90
+        },
+        {
+            "name": "room3",
+            "x": 10,
+            "y": 13,
+            "angle": 180
+        },
+        {
+            "name": "room2scps2",
+            "x": 10,
+            "y": 14,
+            "angle": 0
+        },
+        {
+            "name": "room2sl",
+            "x": 10,
+            "y": 15,
+            "angle": 0
+        },
+        {
+            "name": "room3_2",
+            "x": 10,
+            "y": 16,
+            "angle": 0
+        },
+        {
+            "name": "room2poffices",
+            "x": 11,
+            "y": 5,
+            "angle": 90
+        },
+        {
+            "name": "room2shaft",
+            "x": 11,
+            "y": 9,
+            "angle": 270
+        },
+        {
+            "name": "checkpoint1",
+            "x": 11,
+            "y": 12,
+            "angle": 0
+        },
+        {
+            "name": "room3_2",
+            "x": 11,
+            "y": 13,
+            "angle": 0
+        },
+        {
+            "name": "room2_3",
+            "x": 11,
+            "y": 16,
+            "angle": 270
+        },
+        {
+            "name": "room3z3",
+            "x": 12,
+            "y": 5,
+            "angle": 180
+        },
+        {
+            "name": "checkpoint2",
+            "x": 12,
+            "y": 6,
+            "angle": 0
+        },
+        {
+            "name": "tunnel2",
+            "x": 12,
+            "y": 7,
+            "angle": 180
+        },
+        {
+            "name": "room2servers",
+            "x": 12,
+            "y": 8,
+            "angle": 180
+        },
+        {
+            "name": "room513",
+            "x": 12,
+            "y": 9,
+            "angle": 0
+        },
+        {
+            "name": "room2",
+            "x": 12,
+            "y": 13,
+            "angle": 90
+        },
+        {
+            "name": "roompj",
+            "x": 12,
+            "y": 15,
+            "angle": 180
+        },
+        {
+            "name": "room3",
+            "x": 12,
+            "y": 16,
+            "angle": 0
+        },
+        {
+            "name": "gateaentrance",
+            "x": 13,
+            "y": 1,
+            "angle": 180,
+            "overlaps": "13-2"
+        },
+        {
+            "name": "room2offices2",
+            "x": 13,
+            "y": 2,
+            "angle": 0,
+            "overlaps": "13-1"
+        },
+        {
+            "name": "medibay",
+            "x": 13,
+            "y": 3,
+            "angle": 180
+        },
+        {
+            "name": "room2offices",
+            "x": 13,
+            "y": 4,
+            "angle": 180
+        },
+        {
+            "name": "room3z3",
+            "x": 13,
+            "y": 5,
+            "angle": 0
+        },
+        {
+            "name": "room3tunnel",
+            "x": 13,
+            "y": 9,
+            "angle": 180
+        },
+        {
+            "name": "room2tesla_hcz",
+            "x": 13,
+            "y": 10,
+            "angle": 0
+        },
+        {
+            "name": "room2pipes2",
+            "x": 13,
+            "y": 11,
+            "angle": 0
+        },
+        {
+            "name": "checkpoint1",
+            "x": 13,
+            "y": 12,
+            "angle": 0
+        },
+        {
+            "name": "room3_2",
+            "x": 13,
+            "y": 13,
+            "angle": 0
+        },
+        {
+            "name": "room2gw_b",
+            "x": 13,
+            "y": 16,
+            "angle": 90
+        },
+        {
+            "name": "room1lifts",
+            "x": 14,
+            "y": 5,
+            "angle": 270
+        },
+        {
+            "name": "tunnel2",
+            "x": 14,
+            "y": 9,
+            "angle": 270
+        },
+        {
+            "name": "lockroom3",
+            "x": 14,
+            "y": 13,
+            "angle": 180
+        },
+        {
+            "name": "room1123",
+            "x": 14,
+            "y": 14,
+            "angle": 0
+        },
+        {
+            "name": "room012",
+            "x": 14,
+            "y": 15,
+            "angle": 180
+        },
+        {
+            "name": "lockroom",
+            "x": 14,
+            "y": 16,
+            "angle": 270
+        },
+        {
+            "name": "testroom",
+            "x": 15,
+            "y": 9,
+            "angle": 90
+        },
+        {
+            "name": "room106",
+            "x": 16,
+            "y": 8,
+            "angle": 180
+        },
+        {
+            "name": "room2cpit",
+            "x": 16,
+            "y": 9,
+            "angle": 270
+        }
+    ]
+}
