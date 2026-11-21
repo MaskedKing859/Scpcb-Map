@@ -10,8 +10,8 @@ Requirements: JDK 17 or newer. Start the consolidated tool from the project root
 
 The script compiles the map generator and HTTP server, then serves the frontend and API at
 `http://localhost:1499/`. Keep the working directory at this project root so the server can
-read `scpcbFiles` and `server.properties`. The editable website files live once in
-`..\Files\frontend`; `frontend.path` in `server.properties` points to that shared folder.
+read `scpcbFiles` and `server.properties`. This folder is the canonical source and runtime
+location: Java modules, frontend assets, map data, tests, and server configuration live here.
 
 Change the port or API settings in `server.properties`. The server binds to all network
 interfaces; allow inbound traffic on the configured port only if you intend to expose it
@@ -31,9 +31,8 @@ Requirements:
 - Maven 3
 - Java 17
 
-The `run-server.ps1` launcher compiles Java sources from `..\Files` and uses
-`..\Files\scpcbFiles` plus `..\Files\frontend` for assets. This folder is only
-a thin runnable wrapper; make project edits in `..\Files`.
+The consolidated `Scripts\map-tools.bat` launcher compiles Java sources from this folder and
+uses `scpcbFiles` plus `frontend` for assets.
 
 ### If you change map generator code
 

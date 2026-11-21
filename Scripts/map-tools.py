@@ -12,17 +12,16 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parent.parent
-PROJECT_DIR = ROOT / "Files"
 WEB_DIR = ROOT / "Webserver"
+PROJECT_DIR = WEB_DIR
 SAVES_DIR = Path(
     r"C:\Program Files (x86)\Steam\steamapps\common"
     r"\SCP - Containment Breach\Saves"
 )
-REFERENCE_DIR = ROOT / "Reference" / "scpcb"
 COMPARATOR_BUILD_DIR = Path(tempfile.gettempdir()) / "scpcb-map-verifier"
-ROOMS_INI = ROOT / "Reference" / "scpcb" / "Data" / "rooms.ini"
-ITEMS_INI = REFERENCE_DIR / "Data" / "items.ini"
-ACHIEVEMENTS_BB = REFERENCE_DIR / "Achievements.bb"
+ROOMS_INI = WEB_DIR / "scpcbFiles" / "rooms.ini"
+ITEMS_INI = WEB_DIR / "scpcbFiles" / "items.ini"
+ACHIEVEMENTS_BB = WEB_DIR / "scpcbFiles" / "Achievements.bb"
 DEFAULT_SAVES_DIR = SAVES_DIR
 GRID_SIZE = 19
 FOREST_GRID_SIZE = 10
@@ -187,7 +186,8 @@ def verify():
 
 
 def comparator_room_names():
-    text = ROOMS_INI.read_text(encoding="latin1")
+    raw = ROOMS_INI.read_bytes()
+    text = raw.decode("utf-16") if raw.startswith(b"\xff\xfe") else raw.decode("latin1")
     return re.findall(r"^\[([^]]+)\]\s*$", text, re.MULTILINE)
 
 
@@ -301,6 +301,7 @@ def comparator_parse_saved_rooms(data, names):
                     rooms[coordinate] = room
                     room_order.append((coordinate, room))
             return count, rooms, room_order
+
     raise ValueError("could not parse saved room records to the 954 terminator")
 
 
@@ -579,7 +580,8 @@ class Reader:
 def section_names(path):
     if not path.is_file():
         raise FileNotFoundError(f"Required source data is missing: {path}")
-    text = path.read_text(encoding="latin-1")
+    raw = path.read_bytes()
+    text = raw.decode("utf-16") if raw.startswith(b"\xff\xfe") else raw.decode("latin1")
     return re.findall(r"^\s*\[([^]]+)\]\s*$", text, re.MULTILINE)
 
 
@@ -590,7 +592,8 @@ def read_room_names():
 def read_item_metadata():
     if not ITEMS_INI.is_file():
         raise FileNotFoundError(f"Required source data is missing: {ITEMS_INI}")
-    text = ITEMS_INI.read_text(encoding="latin-1")
+    raw = ITEMS_INI.read_bytes()
+    text = raw.decode("utf-16") if raw.startswith(b"\xff\xfe") else raw.decode("latin1")
     names = []
     animated = set()
     current_name = None
@@ -971,7 +974,7 @@ def parse_save(data, path, room_names, item_names, animated_items, achievement_n
         for name in item_names
     ]
     console_marker = reader.int("console marker")
-    if console_marker not in (100, 994):
+    if console_marker not in (0, 100, 994):
         raise SaveFormatError(
             f"{path}: unexpected console marker {console_marker} at byte {reader.offset - 4}"
         )

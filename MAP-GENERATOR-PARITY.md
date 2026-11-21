@@ -12,9 +12,9 @@ changes.
   `https://github.com/SCP-CB-CPP/scpcb.git` at commit `adc0023`. That checkout
   reports game version `1.3.12.8`; the exact `v1.3.12.7.1` source tag
   (`8660a56`) is now fetched locally for version-specific checks.
-- `Files` is the single editable project and source copy. `Webserver` is now a
-  thin launcher that compiles those sources and shares `frontend` and
-  `scpcbFiles` through junctions, avoiding duplicate Java modules and assets.
+- `Webserver` is now the canonical project, source, and runtime folder. Java
+  modules, frontend assets, `scpcbFiles`, Maven configuration, and server
+  settings live there. The former `Files` folder has been removed.
 - The original three supplied saves persist compatibility version `1.3.12.7.1`:
   `dark` (numeric seed `566`, 107 grid rooms), `NIL` (numeric seed `492`,
   103 grid rooms), and `0fg0t` (numeric seed `1952`, 101 grid rooms).
@@ -35,6 +35,10 @@ changes.
   focused RNG assertions pass, but `Scripts\map-tools.bat verify` correctly exits
   nonzero for these fixture mismatches; they are distinct from the four current
   save files, all of which pass the save comparator.
+- `ag25wla9` is resolved correctly from the Steam Saves folder, but its save
+  layout is not yet supported by the room-record walker. The parity command
+  currently exits with a clear `954 terminator` parser error rather than an
+  inferred or fabricated mismatch result.
 
 ## Work completed
 
