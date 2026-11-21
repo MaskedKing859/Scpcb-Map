@@ -35,10 +35,18 @@ changes.
   focused RNG assertions pass, but `Scripts\map-tools.bat verify` correctly exits
   nonzero for these fixture mismatches; they are distinct from the four current
   save files, all of which pass the save comparator.
-- `ag25wla9` is resolved correctly from the Steam Saves folder, but its save
-  layout is not yet supported by the room-record walker. The parity command
-  currently exits with a clear `954 terminator` parser error rather than an
-  inferred or fabricated mismatch result.
+- `ag25wla9` was not present in the default Steam Saves folder when retested,
+  so its parity could not be rechecked with the sequential save decoder. Pass
+  its full path to `parity` if the save is available elsewhere.
+- The newer 132-byte trailing-layout saves `44` and `1` are now decoded by
+  `map-tools.bat convert`; the converter accepts that layout extension instead
+  of rejecting the save. `44` compares with zero room identity/rotation
+  mismatches. Save `1` is fully decoded, with 95 saved and generated grid
+  rooms. Its coordinates, rotations, and inferred shapes all match. Its sole
+  identity mismatch is at `(14,13)`: the save records unknown vanilla template
+  ID `100`, while the generator has `room2c2` there at the same rotation.
+  Vanilla `rooms.ini` defines IDs `0..99`, so the saved template identity
+  cannot be determined from the available vanilla data.
 
 ## Work completed
 
@@ -125,10 +133,12 @@ available.
 - `Scripts\map-tools.bat verify` compiles the canonical generator tests and runs
   the focused RNG assertions. It exits nonzero for the known legacy fixture
   mismatches.
-- `Scripts\map-tools.bat parity [save-name or path ...]` health-checks the
+- `Scripts\map-tools.bat parity [--output] [save-name or path ...]` health-checks the
   server, recompiles the canonical generator, and compares selected saves or
   every Steam save when no names are supplied. Bare save names resolve from the
-  default Steam Saves folder; `.cbsav` is added when omitted.
+  default Steam Saves folder; `.cbsav` is added when omitted. `--verbose` (or
+  `-v`) and `--output` print every room coordinate with the saved and generated
+  room name and rotation.
 - `Scripts\map-tools.bat convert [save-name or path or folder ...] [-o output-folder]`
   converts selected saves or all Steam saves into readable UTF-8 reports.
   Bare names resolve from the default Steam Saves folder and automatically get
@@ -252,6 +262,10 @@ available.
 - Do not hard-code seed behavior or individual map coordinates. The current
   save results were verified by the all-save comparator after the
   source-aligned forest correction.
+- Save `1`'s ID `100` is preserved by the sequential save decoder rather than
+  dropped by the older room-record walker. No available vanilla template maps
+  to that ID. Do not alias it to `room2c2` based only on the generated result;
+  exact identity parity needs the matching custom room list/template data.
 
 ## Verification plan for the current saves
 

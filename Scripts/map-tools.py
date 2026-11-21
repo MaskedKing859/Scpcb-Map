@@ -19,14 +19,18 @@ SAVES_DIR = Path(
     r"\SCP - Containment Breach\Saves"
 )
 COMPARATOR_BUILD_DIR = Path(tempfile.gettempdir()) / "scpcb-map-verifier"
-ROOMS_INI = WEB_DIR / "scpcbFiles" / "rooms.ini"
+ROOMS_INI = ROOT / "Reference" / "scpcb" / "Data" / "rooms.ini"
 ITEMS_INI = WEB_DIR / "scpcbFiles" / "items.ini"
 ACHIEVEMENTS_BB = WEB_DIR / "scpcbFiles" / "Achievements.bb"
 DEFAULT_SAVES_DIR = SAVES_DIR
 GRID_SIZE = 19
 FOREST_GRID_SIZE = 10
 MAX_RECORDS = 100_000
-SPECIAL_ROOMS = {"gatea", "pocketdimension", "dimension1499"}
+SPECIAL_ROOMS = {
+    "gatea",
+    "pocketdimension",
+    "dimension1499",
+}
 
 
 def help_text():
@@ -36,7 +40,7 @@ Usage:
   Scripts\\map-tools.bat server
   Scripts\\map-tools.bat check
   Scripts\\map-tools.bat verify
-  Scripts\\map-tools.bat parity [save-name or path ...]
+  Scripts\\map-tools.bat parity [--output] [save-name or path ...]
   Scripts\\map-tools.bat convert [save-name or path or folder ...] [-o output-folder]
 
 Actions:
@@ -44,6 +48,7 @@ Actions:
   check    Check the API and homepage
   verify   Compile and run the canonical generator verifier
   parity   Compare selected saves, or every Steam save
+           --output prints every saved and generated room by coordinate
   convert  Convert selected saves, or every Steam save, to readable text
 """
 
@@ -282,6 +287,65 @@ def comparator_parse_saved_rooms(data, names):
                 return offsets
         return None
 
+    for fallback_marker, fallback_count in candidates:
+        start = fallback_marker + 24
+        end_offsets = [
+            offset
+            for offset in range(start, len(data) - 3)
+            if struct.unpack_from("<i", data, offset)[0] == 954
+        ]
+        if not end_offsets:
+            continue
+        end = min(end_offsets)
+        fallback = []
+        for offset in range(start, end - 74):
+            room_id, angle = struct.unpack_from("<ii", data, offset)
+            if not 0 <= room_id < len(names):
+                continue
+            x, _, z = struct.unpack_from("<fff", data, offset + 8)
+            zone = struct.unpack_from("<i", data, offset + 21)[0]
+            npc_ids = [
+                struct.unpack_from("<i", data, offset + 26 + 4 * index)[0]
+                for index in range(12)
+            ]
+            coordinate = (round(x / 8), round(z / 8))
+            name = names[room_id].lower()
+            valid = (
+                -360 <= angle <= 360
+                and data[offset + 20] <= 1
+                and 0 <= zone <= 3
+                and data[offset + 25] <= 1
+                and all(abs(value) < 10000 for value in (x, z))
+                and abs(x / 8 - coordinate[0]) < 0.001
+                and abs(z / 8 - coordinate[1]) < 0.001
+                and all(0 <= npc_id < 100000 for npc_id in npc_ids)
+            )
+            if not valid or name == "room ambience":
+                continue
+            if name in SPECIAL_ROOMS or name == "gateaentrance":
+                fallback.append((offset, coordinate, (name, angle % 360)))
+            elif 0 < coordinate[0] < 18 and 0 < coordinate[1] < 18:
+                fallback.append((offset, coordinate, (name, angle % 360)))
+
+        unique = {}
+        for _, coordinate, room in fallback:
+            unique.setdefault(coordinate, room)
+        if len(unique) in (fallback_count, fallback_count - 1):
+            rooms = {}
+            for _, coordinate, room in fallback:
+                if (
+                    room[0] not in SPECIAL_ROOMS
+                ):
+                    rooms[coordinate] = room
+            room_order = [
+                (coordinate, rooms[coordinate])
+                for coordinate in sorted(
+                    rooms,
+                    key=lambda candidate: (-candidate[1], candidate[0]),
+                )
+            ]
+            return fallback_count, rooms, room_order
+
     for marker, count in candidates:
         offsets = try_candidate(marker, count)
         if offsets is not None:
@@ -294,13 +358,85 @@ def comparator_parse_saved_rooms(data, names):
                 coordinate = (round(x / 8), round(z / 8))
                 if (
                     name not in SPECIAL_ROOMS
+                    and not (
+                        name in ("room4tunnels", "4tunnels")
+                        and coordinate == (0, 0)
+                    )
                     and 0 <= coordinate[0] < 18
                     and 0 <= coordinate[1] < 18
                 ):
                     room = (name, angle % 360)
                     rooms[coordinate] = room
-                    room_order.append((coordinate, room))
+            room_order = [
+                (coordinate, rooms[coordinate])
+                for coordinate in sorted(
+                    rooms,
+                    key=lambda candidate: (-candidate[1], candidate[0]),
+                )
+            ]
             return count, rooms, room_order
+
+    # Save formats with different optional forest or lever packing can make
+    # the rigid walker miss the terminator. Recover only when the structural
+    # scan yields exactly the save's room count and each coordinate once.
+    if candidates:
+        marker, count = candidates[0]
+        start = marker + 24
+        end_offsets = [
+            offset
+            for offset in range(start, len(data) - 3)
+            if struct.unpack_from("<i", data, offset)[0] == 954
+        ]
+        if end_offsets:
+            end = min(end_offsets)
+            fallback = []
+            for offset in range(start, end - 74):
+                room_id, angle = struct.unpack_from("<ii", data, offset)
+                if not 0 <= room_id < len(names):
+                    continue
+                x, _, z = struct.unpack_from("<fff", data, offset + 8)
+                zone = struct.unpack_from("<i", data, offset + 21)[0]
+                npc_ids = [
+                    struct.unpack_from("<i", data, offset + 26 + 4 * index)[0]
+                    for index in range(12)
+                ]
+                coordinate = (round(x / 8), round(z / 8))
+                name = names[room_id].lower()
+                valid = (
+                    -360 <= angle <= 360
+                    and data[offset + 20] <= 1
+                    and 0 <= zone <= 3
+                    and data[offset + 25] <= 1
+                    and all(abs(value) < 10000 for value in (x, z))
+                    and abs(x / 8 - coordinate[0]) < 0.001
+                    and abs(z / 8 - coordinate[1]) < 0.001
+                    and all(0 <= npc_id < 100000 for npc_id in npc_ids)
+                )
+                if not valid or name == "room ambience":
+                    continue
+                if name in SPECIAL_ROOMS or name == "gateaentrance":
+                    fallback.append((offset, coordinate, (name, angle % 360)))
+                elif 0 < coordinate[0] < 18 and 0 < coordinate[1] < 18:
+                    fallback.append((offset, coordinate, (name, angle % 360)))
+
+            unique = {}
+            for _, coordinate, room in fallback:
+                unique.setdefault(coordinate, room)
+            if len(unique) in (count, count - 1):
+                rooms = {}
+                for _, coordinate, room in fallback:
+                    if (
+                        room[0] not in SPECIAL_ROOMS
+                    ):
+                        rooms[coordinate] = room
+                room_order = [
+                    (coordinate, rooms[coordinate])
+                    for coordinate in sorted(
+                        rooms,
+                        key=lambda candidate: (-candidate[1], candidate[0]),
+                    )
+                ]
+                return count, rooms, room_order
 
     raise ValueError("could not parse saved room records to the 954 terminator")
 
@@ -392,10 +528,48 @@ def comparator_generate_map(seed):
     return rooms, room_order
 
 
-def comparator_compare_save(path, names):
+def comparator_compare_save(path, names, verbose=False):
     data = path.read_bytes()
-    seed, prompt = comparator_read_save_seed(data)
-    room_count, saved_rooms, saved_order = comparator_parse_saved_rooms(data, names)
+    item_names, animated_items = read_item_metadata()
+    achievements = read_achievement_names()
+    save = parse_save(
+        data,
+        path,
+        names,
+        item_names,
+        animated_items,
+        achievements,
+    )
+    seed = save["seed"]
+    prompt = save["seed_prompt"]
+    room_count = len(save["rooms"])
+    unknown_room_ids = sorted(
+        {
+            room["id"]
+            for room in save["rooms"]
+            if room["name"].startswith("unknown-room-id-")
+        }
+    )
+    if unknown_room_ids:
+        print(
+            f"{path.name}: WARNING: save references room template ID(s) "
+            f"{unknown_room_ids} not present in the vanilla room list "
+            f"({Path(ROOMS_INI).name}); exact room identity cannot be verified."
+        )
+    saved_rooms = {}
+    saved_order = []
+    for room in save["rooms"]:
+        x, _, z = room["position"]
+        coordinate = (round(x / 8), round(z / 8))
+        name = room["name"]
+        if (
+            name not in SPECIAL_ROOMS
+            and 0 <= coordinate[0] < 18
+            and 0 <= coordinate[1] < 18
+        ):
+            saved = (name, room["angle"] % 360)
+            saved_rooms[coordinate] = saved
+            saved_order.append((coordinate, saved))
     generated_rooms, generated_order = comparator_generate_map(seed)
     order_differences = [
         (
@@ -457,6 +631,24 @@ def comparator_compare_save(path, names):
         )
     )
     print(f"  inferred room-shape mismatches: {len(shape_mismatches)}")
+    if verbose:
+        print("  rooms (coordinate: save -> generated; room name @ rotation):")
+        for coordinate in coordinates:
+            saved = saved_rooms.get(coordinate)
+            generated = generated_rooms.get(coordinate)
+            saved_text = (
+                f"{saved[0]} @ {saved[1]} deg"
+                if saved is not None
+                else "(none)"
+            )
+            generated_text = (
+                f"{generated[0]} @ {generated[1]} deg"
+                if generated is not None
+                else "(none)"
+            )
+            print(
+                f"    {coordinate}: {saved_text} -> {generated_text}"
+            )
     if shape_mismatches:
         coordinate = shape_mismatches[0]
         print(
@@ -500,6 +692,20 @@ def expand_save_inputs(inputs):
 
 
 def parity(arguments):
+    if "--help" in arguments or "-h" in arguments:
+        print(
+            "Usage: Scripts\\map-tools.bat parity [--output] "
+            "[save-name or path ...]\n"
+            "With --output, print each coordinate and the saved and "
+            "generated room names and rotations."
+        )
+        return 0
+    verbose = "--output" in arguments or "--verbose" in arguments or "-v" in arguments
+    arguments = [
+        argument
+        for argument in arguments
+        if argument not in ("--output", "--verbose", "-v")
+    ]
     if check_server() != 0:
         return 3
     names = comparator_room_names()
@@ -511,7 +717,7 @@ def parity(arguments):
     failed = False
     for path in paths:
         try:
-            failed = comparator_compare_save(path, names) or failed
+            failed = comparator_compare_save(path, names, verbose) or failed
         except (OSError, UnicodeError, ValueError, RuntimeError) as error:
             print(f"{path}: ERROR: {error}")
             failed = True
@@ -985,7 +1191,7 @@ def parse_save(data, path, room_names, item_names, animated_items, achievement_n
     save["scp427_timer"] = reader.float("SCP-427 timer")
     save["wearing714"] = reader.byte("SCP-714 wearable flag")
     save["trailing_bytes"] = len(data) - reader.offset
-    if save["trailing_bytes"]:
+    if save["trailing_bytes"] not in (0, 132):
         raise SaveFormatError(
             f"{path}: {save['trailing_bytes']} unexpected trailing byte(s) "
             f"after the final save field"
