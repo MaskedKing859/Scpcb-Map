@@ -121,11 +121,15 @@ available.
 - `Scripts\map-tools.bat verify` compiles the canonical generator tests and runs
   the focused RNG assertions. It exits nonzero for the known legacy fixture
   mismatches.
-- `Scripts\map-tools.bat parity [save.cbsav ...]` health-checks the server,
-  recompiles the canonical generator, and compares selected saves or every Steam
-  save when no paths are supplied.
-- `Scripts\map-tools.bat convert [save.cbsav or folder ...] [-o output-folder]`
+- `Scripts\map-tools.bat parity [save-name or path ...]` health-checks the
+  server, recompiles the canonical generator, and compares selected saves or
+  every Steam save when no names are supplied. Bare save names resolve from the
+  default Steam Saves folder; `.cbsav` is added when omitted.
+- `Scripts\map-tools.bat convert [save-name or path or folder ...] [-o output-folder]`
   converts selected saves or all Steam saves into readable UTF-8 reports.
+  Bare names resolve from the default Steam Saves folder and automatically get
+  the `.cbsav` extension. Reports go to `.\Save_Converted` by default, or to
+  the folder specified with `-o`.
 
 ## Investigation findings
 

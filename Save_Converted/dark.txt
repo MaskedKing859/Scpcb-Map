@@ -1,0 +1,785 @@
+SCP: Containment Breach save report
+=======================================
+File: dark.cbsav
+Original size: 37,334 bytes
+Saved: 20 Nov 2026 17:31:01
+Compatible version: 1.3.12.7.1
+Seed prompt: dark
+Numeric seed: 566
+Play time: 590 ticks
+Access code: 5362
+
+PLAYER
+------
+Position: (86, 1.8019, 140)
+Head position: (0, 0, 0)
+Camera pitch/yaw: 15.279 / -176.55 deg
+Sanity: 0
+Stamina: 100
+Injuries / blood loss: 0 / 0
+Death message: (none)
+Difficulty index: 0
+Custom difficulty flags: None
+Wearing: (nothing recorded)
+Crouching: False
+Lights on: True
+Refined items: 0
+Used console: False
+Zone transitions: [13, 7]
+Custom forest / custom MT: False / False
+
+MAP
+---
+Map dimensions: 19 x 19
+Occupied / found cells: 107 / 1
+Cell legend: . = empty, # = occupied but not found, F = found
+Map cells (north/top row first):
+  y=18  . . . . . . . . . . . . . . . . . . .
+  y=17  . . . . . . . . . F . . . . . . . . .
+  y=16  . . # # # # # # # # # # # # # # . . .
+  y=15  . . # . # . . # . # . . . . . . . . .
+  y=14  . # # . # . . # . # . . . . . . . . .
+  y=13  . . # . # # # # # # # # # # # . . . .
+  y=12  . . . . # . # . # . # . . . . . . . .
+  y=11  . . . . # . # . # . # . . . . . . . .
+  y=10  . . . . # . # # # # # # # # # # . . .
+  y=09  . . . # # . # . # . # . # . . . . . .
+  y=08  . . . . . . # . # . . . # . . . . . .
+  y=07  . . # # # # # # # # # # # # . . . . .
+  y=06  . . . # . # . . # . . . # . . . . . .
+  y=05  . . . # . # . . # . . . # . . . . . .
+  y=04  . # # # # # # # # # # # # # # # . . .
+  y=03  . # . . . . # . . . # . . # . . . . .
+  y=02  . # . . . . . . . . . . . # . . . . .
+  y=01  . # . . . . . . . . . . . # . . . . .
+  y=00  . . . . . . . . . . . . . . . . . . .
+MapTemp values (0 is empty; north/top row first):
+  y=18  . . . . . . . . . . . . . . . . . . .
+  y=17  . . . . . . . . . 1 . . . . . . . . .
+  y=16  . . 1 1 1 1 1 1 1 1 1 1 1 1 1 1 . . .
+  y=15  . . 1 . 1 . . 1 . 1 . . . . . . . . .
+  y=14  . 1 1 . 1 . . 1 . 1 . . . . . . . . .
+  y=13  . . 1 . 1 1 1 1 1 1 1 1 1 1 1 . . . .
+  y=12  . . . . 1 . 1 . 1 . 1 . . . . . . . .
+  y=11  . . . . 1 . 1 . 1 . 1 . . . . . . . .
+  y=10  . . . . 1 . 1 1 1 1 1 1 1 1 1 1 . . .
+  y=09  . . . 1 1 . 1 . 1 . 1 . 1 . . . . . .
+  y=08  . . . . . . 1 . 1 . . . 1 . . . . . .
+  y=07  . . 1 1 1 1 1 1 1 1 1 1 1 1 . . . . .
+  y=06  . . . 1 . 1 . . 1 . . . 1 . . . . . .
+  y=05  . . . 1 . 1 . . 1 . . . 1 . . . . . .
+  y=04  . 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 . . .
+  y=03  . 1 . . . . 1 . . . 1 . . 1 . . . . .
+  y=02  . 1 . . . . . . . . . . . 1 . . . . .
+  y=01  . 1 . . . . . . . . . . . 1 . . . . .
+  y=00  . . . . . . . . . . . . . . . . . . .
+
+ROOMS (110)
+----------------
+  001. start (template ID 2) at map (9,17), angle=0 deg, world=(72, 0, 136); zone=1, found=True, grid=no, forest=0, NPC IDs=3,4,5,6,7  [PLAYER ROOM]
+  002. room1162 (template ID 26) at map (2,16), angle=0 deg, world=(16, 0, 128); zone=1, found=False, grid=no, forest=0
+  003. room2closets (template ID 16) at map (12,16), angle=90 deg, world=(96, 0, 128); zone=1, found=False, grid=no, forest=0
+  004. room3 (template ID 31) at map (4,16), angle=0 deg, world=(32, 0, 128); zone=1, found=False, grid=no, forest=0
+  005. room2_5 (template ID 15) at map (5,16), angle=270 deg, world=(40, 0, 128); zone=1, found=False, grid=no, forest=0
+  006. room2testroom2 (template ID 21) at map (3,16), angle=270 deg, world=(24, 0, 128); zone=1, found=False, grid=no, forest=0
+  007. room3 (template ID 31) at map (7,16), angle=0 deg, world=(56, 0, 128); zone=1, found=False, grid=no, forest=0
+  008. room2_5 (template ID 15) at map (8,16), angle=270 deg, world=(64, 0, 128); zone=1, found=False, grid=no, forest=0
+  009. room4info (template ID 37) at map (9,16), angle=0 deg, world=(72, 0, 128); zone=1, found=False, grid=no, forest=0
+  010. room2scps (template ID 19) at map (10,16), angle=270 deg, world=(80, 0, 128); zone=1, found=False, grid=no, forest=0
+  011. room2tesla_lcz (template ID 10) at map (11,16), angle=90 deg, world=(88, 0, 128); zone=1, found=False, grid=no, forest=0
+  012. room2storage (template ID 22) at map (6,16), angle=270 deg, world=(48, 0, 128); zone=1, found=False, grid=no, forest=0
+  013. room2 (template ID 11) at map (13,16), angle=270 deg, world=(104, 0, 128); zone=1, found=False, grid=no, forest=0
+  014. room2gw_b (template ID 24) at map (14,16), angle=270 deg, world=(112, 0, 128); zone=1, found=False, grid=no, forest=0
+  015. 914 (template ID 5) at map (15,16), angle=270 deg, world=(120, 0, 128); zone=1, found=False, grid=no, forest=0
+  016. room2elevator (template ID 17) at map (2,15), angle=0 deg, world=(16, 0, 120); zone=1, found=False, grid=no, forest=0
+  017. room2sl (template ID 25) at map (4,15), angle=0 deg, world=(32, 0, 120); zone=1, found=False, grid=no, forest=0
+  018. room012 (template ID 8) at map (7,15), angle=0 deg, world=(56, 0, 120); zone=1, found=False, grid=no, forest=0
+  019. room2scps2 (template ID 20) at map (9,15), angle=180 deg, world=(72, 0, 120); zone=1, found=False, grid=no, forest=0
+  020. roompj (template ID 4) at map (1,14), angle=90 deg, world=(8, 0, 112); zone=1, found=False, grid=no, forest=0
+  021. room3_3 (template ID 33) at map (2,14), angle=270 deg, world=(16, 0, 112); zone=1, found=False, grid=no, forest=0
+  022. room2_3 (template ID 13) at map (4,14), angle=0 deg, world=(32, 0, 112); zone=1, found=False, grid=no, forest=0
+  023. room1123 (template ID 9) at map (7,14), angle=0 deg, world=(56, 0, 112); zone=1, found=False, grid=no, forest=0
+  024. room2tesla_lcz (template ID 10) at map (9,14), angle=180 deg, world=(72, 0, 112); zone=1, found=False, grid=no, forest=0
+  025. room1archive (template ID 6) at map (2,13), angle=180 deg, world=(16, 0, 104); zone=1, found=False, grid=no, forest=0
+  026. room3 (template ID 31) at map (4,13), angle=90 deg, world=(32, 0, 104); zone=1, found=False, grid=no, forest=0
+  027. room2_2 (template ID 12) at map (5,13), angle=270 deg, world=(40, 0, 104); zone=1, found=False, grid=no, forest=0
+  028. room3storage (template ID 30) at map (6,13), angle=0 deg, world=(48, 0, 104); zone=1, found=False, grid=no, forest=0
+  029. room3_3 (template ID 33) at map (7,13), angle=180 deg, world=(56, 0, 104); zone=1, found=False, grid=no, forest=0
+  030. room3_2 (template ID 32) at map (8,13), angle=0 deg, world=(64, 0, 104); zone=1, found=False, grid=no, forest=0
+  031. room3 (template ID 31) at map (9,13), angle=180 deg, world=(72, 0, 104); zone=1, found=False, grid=no, forest=0
+  032. room3_2 (template ID 32) at map (10,13), angle=0 deg, world=(80, 0, 104); zone=1, found=False, grid=no, forest=0
+  033. room2elevator (template ID 17) at map (11,13), angle=90 deg, world=(88, 0, 104); zone=1, found=False, grid=no, forest=0
+  034. room2_4 (template ID 14) at map (12,13), angle=90 deg, world=(96, 0, 104); zone=1, found=False, grid=no, forest=0
+  035. room2tesla_lcz (template ID 10) at map (13,13), angle=270 deg, world=(104, 0, 104); zone=1, found=False, grid=no, forest=0
+  036. room205 (template ID 3) at map (14,13), angle=270 deg, world=(112, 0, 104); zone=1, found=False, grid=no, forest=0
+  037. checkpoint1 (template ID 38) at map (4,12), angle=0 deg, world=(32, 0, 96); zone=1, found=False, grid=no, forest=0
+  038. checkpoint1 (template ID 38) at map (6,12), angle=0 deg, world=(48, 0, 96); zone=1, found=False, grid=no, forest=0
+  039. checkpoint1 (template ID 38) at map (8,12), angle=0 deg, world=(64, 0, 96); zone=1, found=False, grid=no, forest=0
+  040. checkpoint1 (template ID 38) at map (10,12), angle=0 deg, world=(80, 0, 96); zone=1, found=False, grid=no, forest=0
+  041. tunnel (template ID 47) at map (4,11), angle=0 deg, world=(32, 0, 88); zone=2, found=False, grid=no, forest=0
+  042. room2pipes2 (template ID 56) at map (6,11), angle=0 deg, world=(48, 0, 88); zone=2, found=False, grid=no, forest=0
+  043. room2nuke (template ID 49) at map (8,11), angle=0 deg, world=(64, 0, 88); zone=2, found=False, grid=no, forest=0
+  044. room2pipes2 (template ID 56) at map (10,11), angle=180 deg, world=(80, 0, 88); zone=2, found=False, grid=no, forest=0
+  045. tunnel (template ID 47) at map (4,10), angle=0 deg, world=(32, 0, 80); zone=2, found=False, grid=no, forest=0
+  046. room3tunnel (template ID 62) at map (6,10), angle=90 deg, world=(48, 0, 80); zone=2, found=False, grid=no, forest=0
+  047. room2tunnel (template ID 54) at map (7,10), angle=90 deg, world=(56, 0, 80); zone=2, found=False, grid=no, forest=0
+  048. room4tunnels (template ID 65) at map (8,10), angle=0 deg, world=(64, 0, 80); zone=2, found=False, grid=no, forest=0
+  049. room2tesla_hcz (template ID 55) at map (9,10), angle=270 deg, world=(72, 0, 80); zone=2, found=False, grid=no, forest=0
+  050. room4pit (template ID 64) at map (10,10), angle=0 deg, world=(80, 0, 80); zone=2, found=False, grid=no, forest=0
+  051. room2pit (template ID 51) at map (11,10), angle=90 deg, world=(88, 0, 80); zone=2, found=False, grid=no, forest=0
+  052. room513 (template ID 59) at map (12,10), angle=0 deg, world=(96, 0, 80); zone=2, found=False, grid=no, forest=0
+  053. room049 (template ID 45) at map (13,10), angle=270 deg, world=(104, 0, 80); zone=2, found=False, grid=no, forest=0
+  054. room2pit (template ID 51) at map (14,10), angle=270 deg, world=(112, 0, 80); zone=2, found=False, grid=no, forest=0
+  055. room079 (template ID 41) at map (15,10), angle=270 deg, world=(120, 0, 80); zone=2, found=False, grid=no, forest=0
+  056. room106 (template ID 42) at map (3,9), angle=90 deg, world=(24, 0, 72); zone=2, found=False, grid=no, forest=0, NPC IDs=10
+  057. room2cpit (template ID 58) at map (4,9), angle=180 deg, world=(32, 0, 72); zone=2, found=False, grid=no, forest=0
+  058. tunnel (template ID 47) at map (6,9), angle=0 deg, world=(48, 0, 72); zone=2, found=False, grid=no, forest=0
+  059. tunnel2 (template ID 48) at map (8,9), angle=180 deg, world=(64, 0, 72); zone=2, found=False, grid=no, forest=0
+  060. 008 (template ID 39) at map (10,9), angle=180 deg, world=(80, 0, 72); zone=2, found=False, grid=no, forest=0
+  061. room2shaft (template ID 53) at map (12,9), angle=180 deg, world=(96, 0, 72); zone=2, found=False, grid=no, forest=0, NPC IDs=11
+  062. tunnel (template ID 47) at map (6,8), angle=0 deg, world=(48, 0, 64); zone=2, found=False, grid=no, forest=0
+  063. testroom (template ID 46) at map (8,8), angle=180 deg, world=(64, 0, 64); zone=2, found=False, grid=no, forest=0
+  064. room2pipes2 (template ID 56) at map (12,8), angle=0 deg, world=(96, 0, 64); zone=2, found=False, grid=no, forest=0
+  065. room035 (template ID 40) at map (2,7), angle=90 deg, world=(16, 0, 56); zone=2, found=False, grid=no, forest=0
+  066. room3tunnel (template ID 62) at map (3,7), angle=0 deg, world=(24, 0, 56); zone=2, found=False, grid=no, forest=0
+  067. room2tesla_hcz (template ID 55) at map (4,7), angle=270 deg, world=(32, 0, 56); zone=2, found=False, grid=no, forest=0
+  068. room966 (template ID 60) at map (5,7), angle=0 deg, world=(40, 0, 56); zone=2, found=False, grid=no, forest=0
+  069. room3z2 (template ID 63) at map (6,7), angle=180 deg, world=(48, 0, 56); zone=2, found=False, grid=no, forest=0
+  070. room2pipes (template ID 50) at map (7,7), angle=270 deg, world=(56, 0, 56); zone=2, found=False, grid=no, forest=0
+  071. room4pit (template ID 64) at map (8,7), angle=0 deg, world=(64, 0, 56); zone=2, found=False, grid=no, forest=0
+  072. room2servers (template ID 52) at map (9,7), angle=270 deg, world=(72, 0, 56); zone=2, found=False, grid=no, forest=0
+  073. room2pit (template ID 51) at map (10,7), angle=90 deg, world=(80, 0, 56); zone=2, found=False, grid=no, forest=0
+  074. tunnel (template ID 47) at map (11,7), angle=270 deg, world=(88, 0, 56); zone=2, found=False, grid=no, forest=0
+  075. room4tunnels (template ID 65) at map (12,7), angle=0 deg, world=(96, 0, 56); zone=2, found=False, grid=no, forest=0
+  076. coffin (template ID 43) at map (13,7), angle=270 deg, world=(104, 0, 56); zone=2, found=False, grid=no, forest=0
+  077. checkpoint2 (template ID 66) at map (3,6), angle=0 deg, world=(24, 0, 48); zone=3, found=False, grid=no, forest=0
+  078. checkpoint2 (template ID 66) at map (5,6), angle=0 deg, world=(40, 0, 48); zone=3, found=False, grid=no, forest=0
+  079. checkpoint2 (template ID 66) at map (8,6), angle=0 deg, world=(64, 0, 48); zone=3, found=False, grid=no, forest=0
+  080. checkpoint2 (template ID 66) at map (12,6), angle=0 deg, world=(96, 0, 48); zone=3, found=False, grid=no, forest=0
+  081. room2z3_2 (template ID 85) at map (3,5), angle=180 deg, world=(24, 0, 40); zone=3, found=False, grid=no, forest=0
+  082. room2poffices (template ID 79) at map (8,5), angle=180 deg, world=(64, 0, 40); zone=3, found=False, grid=no, forest=0
+  083. room2cafeteria (template ID 74) at map (4,4), angle=270 deg, world=(32, 0, 32); zone=3, found=False, grid=no, forest=0
+  084. room2toilets (template ID 81) at map (12,5), angle=0 deg, world=(96, 0, 40); zone=3, found=False, grid=no, forest=0
+  085. room2ccont (template ID 89) at map (1,4), angle=0 deg, world=(8, 0, 32); zone=3, found=False, grid=no, forest=0
+  086. room2sroom (template ID 82) at map (2,4), angle=90 deg, world=(16, 0, 32); zone=3, found=False, grid=no, forest=0
+  087. room3gw (template ID 93) at map (3,4), angle=180 deg, world=(24, 0, 32); zone=3, found=False, grid=no, forest=0
+  088. room2servers2 (template ID 84) at map (5,5), angle=180 deg, world=(40, 0, 40); zone=3, found=False, grid=no, forest=0
+  089. room3z3 (template ID 92) at map (5,4), angle=180 deg, world=(40, 0, 32); zone=3, found=False, grid=no, forest=0
+  090. room3servers (template ID 90) at map (6,4), angle=0 deg, world=(48, 0, 32); zone=3, found=False, grid=no, forest=0
+  091. room2offices (template ID 75) at map (7,4), angle=90 deg, world=(56, 0, 32); zone=3, found=False, grid=no, forest=0
+  092. room3offices (template ID 94) at map (8,4), angle=180 deg, world=(64, 0, 32); zone=3, found=False, grid=no, forest=0
+  093. room2offices4 (template ID 78) at map (9,4), angle=270 deg, world=(72, 0, 32); zone=3, found=False, grid=no, forest=0
+  094. room3servers2 (template ID 91) at map (10,4), angle=0 deg, world=(80, 0, 32); zone=3, found=False, grid=no, forest=0
+  095. room860 (template ID 71) at map (11,4), angle=90 deg, world=(88, 0, 32); zone=3, found=False, grid=no, forest=1
+       forest grid (top row first):
+         0 0 0 0 0 0 0 3 0 0
+         0 0 0 0 1 1 1 1 0 0
+         0 0 0 0 1 0 0 0 0 0
+         0 1 1 0 1 0 0 0 0 0
+         0 0 1 1 1 1 1 1 1 0
+         0 0 0 0 1 0 0 0 0 0
+         0 0 0 0 1 1 0 0 0 0
+         0 0 0 0 0 1 0 0 0 0
+         0 0 0 0 0 1 1 0 0 0
+         0 0 0 0 0 0 3 0 0 0
+       forest world position: (88, 30, 32)
+  096. room3z3 (template ID 92) at map (12,4), angle=180 deg, world=(96, 0, 32); zone=3, found=False, grid=no, forest=0
+  097. room3z3 (template ID 92) at map (13,4), angle=0 deg, world=(104, 0, 32); zone=3, found=False, grid=no, forest=0
+  098. medibay (template ID 72) at map (14,4), angle=270 deg, world=(112, 0, 32); zone=3, found=False, grid=no, forest=0
+  099. room1lifts (template ID 70) at map (15,4), angle=270 deg, world=(120, 0, 32); zone=3, found=False, grid=no, forest=0
+  100. room2tesla (template ID 83) at map (1,3), angle=0 deg, world=(8, 0, 24); zone=3, found=False, grid=no, forest=0
+  101. endroom (template ID 7) at map (6,3), angle=180 deg, world=(48, 0, 24); zone=3, found=False, grid=no, forest=0
+  102. endroom (template ID 7) at map (10,3), angle=180 deg, world=(80, 0, 24); zone=3, found=False, grid=no, forest=0
+  103. room2poffices2 (template ID 80) at map (13,3), angle=180 deg, world=(104, 0, 24); zone=3, found=False, grid=no, forest=0
+  104. room2offices2 (template ID 76) at map (1,2), angle=0 deg, world=(8, 0, 16); zone=3, found=False, grid=no, forest=0
+  105. room2toilets (template ID 81) at map (13,2), angle=180 deg, world=(104, 0, 16); zone=3, found=False, grid=no, forest=0
+  106. exit1 (template ID 67) at map (1,1), angle=180 deg, world=(8, 0, 8); zone=3, found=False, grid=no, forest=0
+  107. gateaentrance (template ID 68) at map (13,1), angle=180 deg, world=(104, 0, 8); zone=3, found=False, grid=no, forest=0
+  108. gatea (template ID 69) at map (17,1), angle=0 deg, world=(136, 500, 8); zone=0, found=False, grid=no, forest=0
+  109. pocketdimension (template ID 96) at map (17,17), angle=0 deg, world=(136, 0, 136); zone=0, found=False, grid=no, forest=0
+  110. dimension1499 (template ID 97) at map (1,0), angle=0 deg, world=(8, 800, 0); zone=0, found=False, grid=no, forest=0
+
+NPCs (11)
+-----------
+  ID 1, type 1, HP 0, position=(70.394, 0.32052, 121.02), rotation=(-0, -0, 0), target ID=0, dead=False, model=(default)
+  ID 2, type 2, HP 0, position=(0, -29.249, 0), rotation=(-0, -0, 0), target ID=0, dead=False, model=(default)
+  ID 3, type 4, HP 0, position=(72, 0.5, 135), rotation=(-0, -0, 0), target ID=0, dead=False, model=(default)
+  ID 4, type 3, HP 0, position=(72, 0.5, 138.06), rotation=(0, 180, 0), target ID=0, dead=False, model=(default)
+  ID 5, type 3, HP 0, position=(86.656, 3.201, 146.31), rotation=(-0, 90, 0), target ID=0, dead=False, model=(default)
+  ID 6, type 4, HP 0, position=(88.838, 1.821, 143.18), rotation=(-0, -90, -0), target ID=0, dead=True, model=(default)
+  ID 7, type 4, HP 0, position=(89, 1.821, 142.12), rotation=(-0, -0, 0), target ID=0, dead=True, model=(default)
+  ID 8, type 16, HP 0, position=(34.828, 0.55781, 33.156), rotation=(-0, -0, 0), target ID=0, dead=False, model=(default)
+  ID 9, type 4, HP 0, position=(68.336, 0.5, 87.188), rotation=(-0, 90, 0), target ID=0, dead=True, model=(default)
+  ID 10, type 4, HP 0, position=(17.25, 4.2812, 76.25), rotation=(-0, -180, -0), target ID=0, dead=False, model=(default)
+  ID 11, type 3, HP 0, position=(90.75, -2.4375, 73.5), rotation=(0, 1.0018e-05, 0), target ID=0, dead=False, model=(default)
+
+DOORS (266)
+-------------
+  001. frame=(87.625, 1.5, 142.62), state=180, flags=open, timer=0
+  002. frame=(82.562, 1.5, 138.44), state=77.9, flags=open, timer=0
+  003. frame=(77.438, 1.5, 136.25), state=180, flags=open,locked, timer=0
+  004. frame=(69.5, 1.5, 136.25), state=0, flags=locked,MTF-close, timer=0
+  005. frame=(77, 1.5, 137.22), state=180, flags=open,locked, timer=0
+  006. frame=(72, 0, 140.62), state=0, flags=locked,MTF-close, timer=0
+  007. frame=(16.969, 0, 125.12), state=0, flags=MTF-close, timer=0
+  008. frame=(96, 0, 127.06), state=0, flags=MTF-close, timer=0
+  009. frame=(26.5, 0, 128.94), state=0, flags=MTF-close, timer=0
+  010. frame=(25.5, 0, 130), state=0, flags=MTF-close, timer=0
+  011. frame=(80, 0, 126.97), state=0, flags=MTF-close, timer=0
+  012. frame=(80, 0, 129.03), state=0, flags=MTF-close, timer=0
+  013. frame=(78.938, 0, 130.19), state=0, flags=MTF-close, timer=0
+  014. frame=(78.938, 0, 125.81), state=0, flags=MTF-close, timer=0
+  015. frame=(81.062, 0, 125.81), state=0, flags=MTF-close, timer=0
+  016. frame=(81.062, 0, 130.19), state=0, flags=MTF-close, timer=0
+  017. frame=(48, 0, 133.03), state=0, flags=MTF-close, timer=0
+  018. frame=(48, 0, 130.97), state=0, flags=MTF-close, timer=0
+  019. frame=(48, 0, 129.03), state=0, flags=MTF-close, timer=0
+  020. frame=(48, 0, 126.97), state=0, flags=MTF-close, timer=0
+  021. frame=(48, 0, 125.03), state=0, flags=MTF-close, timer=0
+  022. frame=(48, 0, 122.97), state=0, flags=MTF-close, timer=0
+  023. frame=(110.51, 0, 126.69), state=2, flags=open,locked, timer=0
+  024. frame=(113.8, 0, 126.69), state=2, flags=open,locked, timer=0
+  025. frame=(118.56, 0, 128), state=0, flags=MTF-close, timer=0
+  026. frame=(122.06, 0, 130.44), state=1.4, flags=open, timer=0
+  027. frame=(122.06, 0, 124.81), state=1.4, flags=open, timer=0
+  028. frame=(17.75, 0, 120), state=2, flags=open,locked,MTF-close, timer=0
+  029. frame=(33.875, 0, 117.5), state=0, flags=none, timer=0
+  030. frame=(34.125, 1.875, 121), state=0, flags=none, timer=0
+  031. frame=(37.875, 1.875, 123.75), state=0, flags=locked,MTF-close, timer=0
+  032. frame=(57.031, 0, 122.62), state=0, flags=MTF-close, timer=0
+  033. frame=(54, -3, 118.69), state=0, flags=locked,MTF-close, timer=0
+  034. frame=(70.875, 0, 117.75), state=0, flags=locked,MTF-close, timer=0
+  035. frame=(68.965, 0, 117.38), state=0, flags=MTF-close, timer=0
+  036. frame=(69.828, 0, 118.84), state=0, flags=MTF-close, timer=0
+  037. frame=(9.4375, 0, 112), state=0.8, flags=open,MTF-close, timer=0
+  038. frame=(59.25, 0, 113.43), state=0, flags=MTF-close, timer=0
+  039. frame=(57.094, 0, 109.63), state=0, flags=MTF-close, timer=0
+  040. frame=(57.094, 2, 109.63), state=0, flags=MTF-close, timer=0
+  041. frame=(16, 0, 106.06), state=0, flags=MTF-close, timer=0
+  042. frame=(48, 0, 105.75), state=2, flags=open,MTF-close, timer=0
+  043. frame=(70.812, -22, 108.09), state=0, flags=MTF-close, timer=0
+  044. frame=(50.375, 0, 102.78), state=2, flags=open,MTF-close, timer=0
+  045. frame=(46.219, -22, 100.78), state=0, flags=MTF-close, timer=0
+  046. frame=(48.219, -22, 128.78), state=0, flags=MTF-close, timer=0
+  047. frame=(52.52, -22, 106.58), state=0, flags=locked,MTF-close, timer=0
+  048. frame=(48.914, -22, 124.46), state=0, flags=locked,MTF-close, timer=0
+  049. frame=(61.461, -22, 128.88), state=0, flags=locked,MTF-close, timer=0
+  050. frame=(88, 0, 105.75), state=2, flags=open,locked,MTF-close, timer=0
+  051. frame=(114.5, 0, 103.5), state=0, flags=MTF-close, timer=0
+  052. frame=(110.5, -0.5, 109.44), state=0, flags=MTF-close, timer=0
+  053. frame=(32.188, 0, 95.5), state=0, flags=MTF-close, timer=350
+  054. frame=(30.625, 0, 95.5), state=0, flags=MTF-close, timer=350
+  055. frame=(48.188, 0, 95.5), state=0, flags=MTF-close, timer=350
+  056. frame=(46.625, 0, 95.5), state=0, flags=MTF-close, timer=350
+  057. frame=(64.188, 0, 95.5), state=0, flags=MTF-close, timer=350
+  058. frame=(62.625, 0, 95.5), state=0, flags=MTF-close, timer=350
+  059. frame=(80.188, 0, 95.5), state=0, flags=MTF-close, timer=350
+  060. frame=(78.625, 0, 95.5), state=0, flags=MTF-close, timer=350
+  061. frame=(66.25, 0, 88.594), state=0, flags=MTF-close, timer=0
+  062. frame=(61.875, 5.875, 90.883), state=0, flags=MTF-close, timer=0
+  063. frame=(68.656, 0, 88), state=2, flags=open,MTF-close, timer=0
+  064. frame=(66.656, 5.875, 88), state=0, flags=MTF-close, timer=0
+  065. frame=(53.438, 0, 81.031), state=2, flags=open,MTF-close, timer=0
+  066. frame=(58.562, 0, 78.969), state=2, flags=open,MTF-close, timer=0
+  067. frame=(56, 0, 80), state=0, flags=MTF-close, timer=0
+  068. frame=(93.25, 0, 81.188), state=0, flags=MTF-close, timer=0
+  069. frame=(106.56, 0, 78.711), state=79.9, flags=open,locked,elevator,MTF-close, timer=0
+  070. frame=(111.12, -13.75, 68.68), state=0, flags=locked,elevator,MTF-close, timer=0
+  071. frame=(102.41, 0, 82.625), state=79.9, flags=open,locked,elevator,MTF-close, timer=0
+  072. frame=(97.781, -13.75, 90.805), state=0, flags=locked,elevator,MTF-close, timer=0
+  073. frame=(104.41, -13.875, 78.938), state=2, flags=open,locked,MTF-close, timer=0
+  074. frame=(96.875, -13.75, 78.969), state=2, flags=open,locked,MTF-close, timer=0
+  075. frame=(111.12, -13.75, 81.031), state=2, flags=open,locked,MTF-close, timer=0
+  076. frame=(104, 0, 80), state=0, flags=MTF-close, timer=0
+  077. frame=(104.38, -13.875, 81.062), state=0.8, flags=open,locked, timer=0
+  078. frame=(96.875, -13.75, 91.68), state=0, flags=locked,MTF-close, timer=0
+  079. frame=(101.5, 0, 83.5), state=0, flags=locked,MTF-close, timer=0
+  080. frame=(124.44, -1.75, 80), state=0, flags=MTF-close, timer=0
+  081. frame=(123.81, -1.75, 74.312), state=0, flags=MTF-close, timer=0
+  082. frame=(122.75, -1.75, 75.531), state=0, flags=MTF-close, timer=0
+  083. frame=(18.562, -2.9844, 68.219), state=0, flags=MTF-close, timer=0
+  084. frame=(25.812, 0, 72), state=0, flags=MTF-close, timer=0
+  085. frame=(24, -5, 69.562), state=0, flags=MTF-close, timer=0
+  086. frame=(33, 0, 74.938), state=0, flags=locked, timer=0
+  087. frame=(78.844, 0, 74.625), state=2, flags=open,MTF-close, timer=0
+  088. frame=(78.844, 0, 72.562), state=0, flags=MTF-close, timer=0
+  089. frame=(81.5, 0, 74.625), state=0, flags=locked,MTF-close, timer=0
+  090. frame=(89.938, 0, 69.844), state=0, flags=MTF-close, timer=0
+  091. frame=(95, 0, 69.094), state=0, flags=MTF-close, timer=0
+  092. frame=(61.188, 0, 64), state=0, flags=MTF-close, timer=0
+  093. frame=(66.438, -5, 64), state=2, flags=open,MTF-close, timer=0
+  094. frame=(18.625, 0, 54.844), state=2, flags=open,locked,MTF-close, timer=0
+  095. frame=(16.562, 0, 54.844), state=0, flags=locked,MTF-close, timer=0
+  096. frame=(18.625, 0, 57.5), state=0, flags=MTF-close, timer=0
+  097. frame=(14, 0, 59), state=0, flags=MTF-close, timer=0
+  098. frame=(38.438, 0, 56), state=0, flags=MTF-close, timer=0
+  099. frame=(40, 0, 54.125), state=0, flags=MTF-close, timer=0
+  100. frame=(72, 0, 56), state=0, flags=locked,MTF-close, timer=0
+  101. frame=(69.125, 0, 56.812), state=2, flags=open,MTF-close, timer=0
+  102. frame=(74.875, 0, 56.812), state=2, flags=open,MTF-close, timer=0
+  103. frame=(68, 0, 58.625), state=0, flags=MTF-close, timer=0
+  104. frame=(102.25, 0, 56), state=0, flags=MTF-close, timer=0
+  105. frame=(23.812, 0, 48.5), state=0, flags=MTF-close, timer=350
+  106. frame=(25.375, 0, 48.5), state=0, flags=MTF-close, timer=350
+  107. frame=(39.812, 0, 48.5), state=0, flags=MTF-close, timer=350
+  108. frame=(41.375, 0, 48.5), state=0, flags=MTF-close, timer=350
+  109. frame=(63.812, 0, 48.5), state=0, flags=MTF-close, timer=350
+  110. frame=(65.375, 0, 48.5), state=0, flags=MTF-close, timer=350
+  111. frame=(95.812, 0, 48.5), state=0, flags=MTF-close, timer=350
+  112. frame=(97.375, 0, 48.5), state=0, flags=MTF-close, timer=350
+  113. frame=(63.062, 0, 38.25), state=0, flags=MTF-close, timer=0
+  114. frame=(65.938, 0, 40), state=0, flags=locked,MTF-close, timer=0
+  115. frame=(63.062, 0, 42.25), state=0, flags=MTF-close, timer=0
+  116. frame=(8.25, 0, 33.438), state=0, flags=MTF-close, timer=0
+  117. frame=(15.875, 0.875, 37.625), state=0, flags=MTF-close, timer=0
+  118. frame=(26.844, 0, 33.789), state=0, flags=MTF-close, timer=0
+  119. frame=(24.871, 0, 34.875), state=0, flags=MTF-close, timer=0
+  120. frame=(25.793, 0, 30.676), state=2, flags=open,locked, timer=0
+  121. frame=(22.496, 0, 30.676), state=2, flags=open,locked, timer=0
+  122. frame=(38.969, 0, 37.375), state=0, flags=MTF-close, timer=0
+  123. frame=(42, -3, 41.312), state=0, flags=MTF-close, timer=0
+  124. frame=(41.988, -3, 44.051), state=0, flags=locked,MTF-close, timer=0
+  125. frame=(61.125, 0, 31.062), state=0, flags=MTF-close, timer=0
+  126. frame=(72, 0, 32.938), state=0, flags=MTF-close, timer=0
+  127. frame=(85.5, 0, 35.625), state=0, flags=MTF-close, timer=0
+  128. frame=(90.5, 0, 35.625), state=2, flags=open, timer=0
+  129. frame=(90.5, 0, 33.625), state=0, flags=MTF-close, timer=0
+  130. frame=(85.5, 0, 33.625), state=0, flags=MTF-close, timer=0
+  131. frame=(114.5, 0, 33.031), state=0, flags=MTF-close, timer=0
+  132. frame=(48, 0, 19.562), state=0, flags=MTF-close, timer=0
+  133. frame=(80, 0, 19.562), state=0, flags=MTF-close, timer=0
+  134. frame=(103.06, 0, 23.812), state=0, flags=MTF-close, timer=0
+  135. frame=(105.69, 0, 24), state=0, flags=locked, timer=0
+  136. frame=(8, 0, 9.25), state=0, flags=MTF-close, timer=0
+  137. frame=(5.1875, 0, 2.4062), state=2, flags=open,MTF-close, timer=0
+  138. frame=(29.188, 42.125, 13.391), state=0, flags=MTF-close, timer=0
+  139. frame=(-9, 42.125, 9.9219), state=0, flags=MTF-close, timer=0
+  140. frame=(-9, 42.125, 6.0469), state=0, flags=MTF-close, timer=0
+  141. frame=(-4.6875, 38.5, -17), state=0, flags=MTF-close, timer=0
+  142. frame=(-4, 38.5, -14.656), state=0, flags=MTF-close, timer=0
+  143. frame=(101.09, 0, 6), state=2, flags=open,MTF-close, timer=0
+  144. frame=(104, 0, 9.4062), state=0, flags=MTF-close, timer=0
+  145. frame=(120.12, 495, 23.438), state=0, flags=MTF-close, timer=0
+  146. frame=(136, 500, 4), state=0, flags=locked,MTF-close, timer=0
+  147. frame=(130.38, 498.12, 17.094), state=0, flags=MTF-close, timer=0
+  148. frame=(130.38, 498.12, 25), state=0, flags=MTF-close, timer=0
+  149. frame=(142.03, 500, 7.75), state=0, flags=MTF-close, timer=0
+  150. frame=(136, 8, 164), state=0, flags=MTF-close, timer=0
+  151. frame=(136, 8, 172), state=0, flags=MTF-close, timer=0
+  152. frame=(116, 0, 128), state=0, flags=MTF-close, timer=0
+  153. frame=(108, 0, 128), state=0, flags=MTF-close, timer=0
+  154. frame=(100, 0, 128), state=180, flags=open,MTF-close, timer=0
+  155. frame=(92, 0, 128), state=0, flags=MTF-close, timer=0
+  156. frame=(84, 0, 128), state=0, flags=MTF-close, timer=0
+  157. frame=(76, 0, 128), state=0, flags=MTF-close, timer=0
+  158. frame=(72, 0, 132), state=77.9, flags=open,MTF-close, timer=0
+  159. frame=(68, 0, 128), state=0, flags=MTF-close, timer=0
+  160. frame=(60, 0, 128), state=0, flags=MTF-close, timer=0
+  161. frame=(52, 0, 128), state=0, flags=MTF-close, timer=0
+  162. frame=(44, 0, 128), state=0, flags=MTF-close, timer=0
+  163. frame=(36, 0, 128), state=0, flags=MTF-close, timer=0
+  164. frame=(28, 0, 128), state=0, flags=MTF-close, timer=0
+  165. frame=(20, 0, 128), state=2, flags=open,MTF-close, timer=0
+  166. frame=(72, 0, 124), state=0, flags=MTF-close, timer=0
+  167. frame=(56, 0, 124), state=2, flags=open,MTF-close, timer=0
+  168. frame=(32, 0, 124), state=0, flags=MTF-close, timer=0
+  169. frame=(16, 0, 124), state=0, flags=MTF-close, timer=0
+  170. frame=(72, 0, 116), state=0, flags=MTF-close, timer=0
+  171. frame=(56, 0, 116), state=2, flags=open,auto-close,MTF-close, timer=0
+  172. frame=(32, 0, 116), state=2, flags=open,MTF-close, timer=0
+  173. frame=(16, 0, 116), state=2, flags=open,MTF-close, timer=0
+  174. frame=(12, 0, 112), state=0, flags=MTF-close, timer=0
+  175. frame=(108, 0, 104), state=0, flags=MTF-close, timer=0
+  176. frame=(100, 0, 104), state=0, flags=MTF-close, timer=0
+  177. frame=(92, 0, 104), state=0, flags=MTF-close, timer=0
+  178. frame=(84, 0, 104), state=0, flags=MTF-close, timer=0
+  179. frame=(76, 0, 104), state=2, flags=open,MTF-close, timer=0
+  180. frame=(72, 0, 108), state=0, flags=MTF-close, timer=0
+  181. frame=(68, 0, 104), state=2, flags=open,MTF-close, timer=0
+  182. frame=(60, 0, 104), state=0, flags=MTF-close, timer=0
+  183. frame=(56, 0, 108), state=0, flags=MTF-close, timer=0
+  184. frame=(52, 0, 104), state=2, flags=open,MTF-close, timer=0
+  185. frame=(44, 0, 104), state=0, flags=MTF-close, timer=0
+  186. frame=(36, 0, 104), state=0, flags=MTF-close, timer=0
+  187. frame=(32, 0, 108), state=0, flags=MTF-close, timer=0
+  188. frame=(16, 0, 108), state=0, flags=MTF-close, timer=0
+  189. frame=(80, 0, 100), state=0, flags=MTF-close, timer=0
+  190. frame=(64, 0, 100), state=0, flags=MTF-close, timer=0
+  191. frame=(48, 0, 100), state=2, flags=open,MTF-close, timer=0
+  192. frame=(32, 0, 100), state=0, flags=MTF-close, timer=0
+  193. frame=(80, 0, 92), state=0, flags=MTF-close, timer=0
+  194. frame=(64, 0, 92), state=0, flags=MTF-close, timer=0
+  195. frame=(48, 0, 92), state=0, flags=MTF-close, timer=0
+  196. frame=(32, 0, 92), state=0, flags=MTF-close, timer=0
+  197. frame=(116, 0, 80), state=0, flags=MTF-close, timer=0
+  198. frame=(108, 0, 80), state=0, flags=MTF-close, timer=0
+  199. frame=(100, 0, 80), state=0, flags=MTF-close, timer=0
+  200. frame=(92, 0, 80), state=0, flags=MTF-close, timer=0
+  201. frame=(84, 0, 80), state=0, flags=MTF-close, timer=0
+  202. frame=(80, 0, 84), state=2, flags=open,MTF-close, timer=0
+  203. frame=(76, 0, 80), state=0, flags=MTF-close, timer=0
+  204. frame=(68, 0, 80), state=0, flags=MTF-close, timer=0
+  205. frame=(64, 0, 84), state=2, flags=open,MTF-close, timer=0
+  206. frame=(60, 0, 80), state=2, flags=open,MTF-close, timer=0
+  207. frame=(52, 0, 80), state=0, flags=MTF-close, timer=0
+  208. frame=(48, 0, 84), state=2, flags=open,MTF-close, timer=0
+  209. frame=(32, 0, 84), state=0, flags=MTF-close, timer=0
+  210. frame=(96, 0, 76), state=0, flags=MTF-close, timer=0
+  211. frame=(80, 0, 76), state=0, flags=MTF-close, timer=0
+  212. frame=(64, 0, 76), state=2, flags=open,MTF-close, timer=0
+  213. frame=(48, 0, 76), state=0, flags=MTF-close, timer=0
+  214. frame=(32, 0, 76), state=0, flags=MTF-close, timer=0
+  215. frame=(28, 0, 72), state=0, flags=MTF-close, timer=0
+  216. frame=(96, 0, 68), state=0, flags=MTF-close, timer=0
+  217. frame=(64, 0, 68), state=0, flags=MTF-close, timer=0
+  218. frame=(48, 0, 68), state=0, flags=MTF-close, timer=0
+  219. frame=(100, 0, 56), state=2, flags=open,MTF-close, timer=0
+  220. frame=(96, 0, 60), state=0, flags=MTF-close, timer=0
+  221. frame=(92, 0, 56), state=0, flags=MTF-close, timer=0
+  222. frame=(84, 0, 56), state=0, flags=MTF-close, timer=0
+  223. frame=(76, 0, 56), state=0, flags=MTF-close, timer=0
+  224. frame=(68, 0, 56), state=2, flags=open,MTF-close, timer=0
+  225. frame=(64, 0, 60), state=0, flags=MTF-close, timer=0
+  226. frame=(60, 0, 56), state=0, flags=MTF-close, timer=0
+  227. frame=(52, 0, 56), state=0, flags=MTF-close, timer=0
+  228. frame=(48, 0, 60), state=2, flags=open,MTF-close, timer=0
+  229. frame=(44, 0, 56), state=0, flags=MTF-close, timer=0
+  230. frame=(36, 0, 56), state=0, flags=MTF-close, timer=0
+  231. frame=(28, 0, 56), state=2, flags=open,MTF-close, timer=0
+  232. frame=(20, 0, 56), state=0, flags=MTF-close, timer=0
+  233. frame=(96, 0, 52), state=0, flags=MTF-close, timer=0
+  234. frame=(64, 0, 52), state=0, flags=MTF-close, timer=0
+  235. frame=(40, 0, 52), state=0, flags=MTF-close, timer=0
+  236. frame=(24, 0, 52), state=0, flags=MTF-close, timer=0
+  237. frame=(96, 0, 44), state=0, flags=MTF-close, timer=0
+  238. frame=(64, 0, 44), state=0, flags=MTF-close, timer=0
+  239. frame=(40, 0, 44), state=0, flags=MTF-close, timer=0
+  240. frame=(24, 0, 44), state=0, flags=MTF-close, timer=0
+  241. frame=(116, 0, 32), state=0, flags=MTF-close, timer=0
+  242. frame=(108, 0, 32), state=0, flags=MTF-close, timer=0
+  243. frame=(100, 0, 32), state=0, flags=MTF-close, timer=0
+  244. frame=(96, 0, 36), state=0, flags=MTF-close, timer=0
+  245. frame=(92, 0, 32), state=0, flags=MTF-close, timer=0
+  246. frame=(84, 0, 32), state=0, flags=MTF-close, timer=0
+  247. frame=(76, 0, 32), state=0, flags=MTF-close, timer=0
+  248. frame=(68, 0, 32), state=0, flags=MTF-close, timer=0
+  249. frame=(64, 0, 36), state=2, flags=open,MTF-close, timer=0
+  250. frame=(60, 0, 32), state=0, flags=MTF-close, timer=0
+  251. frame=(52, 0, 32), state=0, flags=MTF-close, timer=0
+  252. frame=(44, 0, 32), state=0, flags=MTF-close, timer=0
+  253. frame=(40, 0, 36), state=0, flags=MTF-close, timer=0
+  254. frame=(36, 0, 32), state=0, flags=MTF-close, timer=0
+  255. frame=(28, 0, 32), state=0, flags=MTF-close, timer=0
+  256. frame=(24, 0, 36), state=0, flags=MTF-close, timer=0
+  257. frame=(20, 0, 32), state=2, flags=open,MTF-close, timer=0
+  258. frame=(12, 0, 32), state=0, flags=MTF-close, timer=0
+  259. frame=(104, 0, 28), state=0, flags=MTF-close, timer=0
+  260. frame=(80, 0, 28), state=0, flags=MTF-close, timer=0
+  261. frame=(48, 0, 28), state=2, flags=open,MTF-close, timer=0
+  262. frame=(8, 0, 28), state=2, flags=open,MTF-close, timer=0
+  263. frame=(104, 0, 20), state=0, flags=MTF-close, timer=0
+  264. frame=(8, 0, 20), state=0, flags=MTF-close, timer=0
+  265. frame=(104, 0, 12), state=0, flags=MTF-close, timer=0
+  266. frame=(8, 0, 12), state=0, flags=MTF-close, timer=0
+
+DECALS (74)
+-------------
+  001. ID 0, position=(73.062, 0.005, 137.02), rotation=(90, 45, -90), size=1, alpha=1
+  002. ID 0, position=(73.781, 0.005, 136.53), rotation=(90, -153.43, 90), size=1, alpha=1
+  003. ID 16, position=(77.984, 0.005, 128.25), rotation=(90, -180, 180), size=0.15491, alpha=1
+  004. ID 16, position=(78.484, 0.005, 128.38), rotation=(90, -180, 180), size=0.16132, alpha=1
+  005. ID 16, position=(78.859, 0.005, 128.5), rotation=(90, 165.96, -165.96), size=0.10082, alpha=1
+  006. ID 15, position=(79.484, 0.005, 128.5), rotation=(90, -180, 180), size=0.12394, alpha=1
+  007. ID 16, position=(79.859, 0.005, 128.62), rotation=(90, -90, 172.87), size=0.13527, alpha=1
+  008. ID 15, position=(80.109, 0.005, 128.75), rotation=(90, 90, -26.565), size=0.11591, alpha=1
+  009. ID 15, position=(80.109, 0.005, 129.5), rotation=(90, -180, 180), size=0.10823, alpha=1
+  010. ID 15, position=(80.359, 0.005, 129.75), rotation=(90, 143.13, -90), size=0.13783, alpha=1
+  011. ID 15, position=(80.484, 0.005, 129.88), rotation=(90, -90, 26.565), size=0.10266, alpha=1
+  012. ID 16, position=(80.609, 0.005, 130), rotation=(90, -0, 0), size=0.13485, alpha=1
+  013. ID 16, position=(80.859, 0.005, 130.12), rotation=(90, 143.13, 143.13), size=0.15739, alpha=1
+  014. ID 15, position=(81.484, 0.005, 130.12), rotation=(90, -180, 180), size=0.23202, alpha=1
+  015. ID 16, position=(81.859, 0.005, 130.12), rotation=(90, -180, 180), size=0.20041, alpha=1
+  016. ID 15, position=(82.234, 0.005, 130.12), rotation=(90, -0, 0), size=0.23977, alpha=1
+  017. ID 16, position=(82.484, 0.005, 130.12), rotation=(90, 135, 135), size=0.24699, alpha=1
+  018. ID 3, position=(52.938, -2.99, 122.5), rotation=(90, -0, 0), size=0.5, alpha=1
+  019. ID 3, position=(57.031, -21.99, 100.28), rotation=(90, -180, -159.44), size=0.5, alpha=1
+  020. ID 0, position=(55.438, 0.005, 80.25), rotation=(90, -180, 180), size=1, alpha=1
+  021. ID 3, position=(127, -1.74, 75.375), rotation=(90, 131.63, 90), size=0.5, alpha=1
+  022. ID 3, position=(90.789, -3.0994, 72.859), rotation=(90, -180, 180), size=0.25, alpha=1
+  023. ID 0, position=(107.16, 0.005, 24.281), rotation=(90, -5.7106, -53.13), size=1, alpha=1
+  024. ID 2, position=(107.16, 0.01, 24.281), rotation=(90, -0, 0), size=0.3, alpha=1
+  025. ID 0, position=(105.69, 0.01, 24), rotation=(90, 26.565, 153.43), size=1, alpha=1
+  026. ID 18, position=(130, 0.02, 170.38), rotation=(90, 180, -180), size=0.8, alpha=1
+  027. ID 8, position=(142, 0.02, 136), rotation=(90, -0, 0), size=0.5, alpha=1
+  028. ID 9, position=(140.24, 0.02, 140.24), rotation=(90, -180, 180), size=0.5, alpha=1
+  029. ID 10, position=(136, 0.02, 142), rotation=(90, 180, -180), size=0.5, alpha=1
+  030. ID 11, position=(131.76, 0.02, 140.24), rotation=(90, -180, 180), size=0.5, alpha=1
+  031. ID 12, position=(130, 0.02, 136), rotation=(90, -0, 0), size=0.5, alpha=1
+  032. ID 2, position=(14.979, 0.003, 126.85), rotation=(90, -180, 180), size=0.12804, alpha=1
+  033. ID 2, position=(32.701, 0.0030001, 129.23), rotation=(90, -180, 180), size=0.28333, alpha=1
+  034. ID 2, position=(38.873, 0.006, 126.58), rotation=(90, -0, 0), size=0.22664, alpha=1
+  035. ID 1, position=(41.671, 0.003, 128.48), rotation=(90, -0, 0), size=0.55164, alpha=1
+  036. ID 1, position=(57.103, 0.003, 128.15), rotation=(90, -180, 180), size=0.50957, alpha=1
+  037. ID 2, position=(62.559, 0.006, 129.98), rotation=(90, -180, 180), size=0.22445, alpha=1
+  038. ID 1, position=(81.657, 0.003, 129.71), rotation=(90, -0, 0), size=0.62447, alpha=1
+  039. ID 2, position=(113.01, 0.003, 128.83), rotation=(90, -180, 180), size=0.33385, alpha=1
+  040. ID 1, position=(112.78, 0.003, 129.69), rotation=(90, -0, 0), size=0.67212, alpha=1
+  041. ID 2, position=(71.439, 0.003, 118.98), rotation=(90, -180, 180), size=0.11431, alpha=1
+  042. ID 2, position=(17.266, 0.003, 112.66), rotation=(90, -180, 180), size=0.36615, alpha=1
+  043. ID 1, position=(73.893, 0.006, 112.5), rotation=(90, -0, 0), size=0.68054, alpha=1
+  044. ID 1, position=(16.292, 0.003, 104.63), rotation=(90, -0, 0), size=0.60556, alpha=1
+  045. ID 3, position=(32.678, 0.0029999, 103.4), rotation=(90, -0, 0), size=0.2477, alpha=1
+  046. ID 2, position=(38.268, 0.006, 102.08), rotation=(90, -180, 180), size=0.18322, alpha=1
+  047. ID 3, position=(64.392, 0.003, 105.09), rotation=(90, -0, 0), size=0.15011, alpha=1
+  048. ID 2, position=(87.878, 0.003, 104.89), rotation=(90, -180, 180), size=0.22434, alpha=1
+  049. ID 1, position=(49.048, 0.003, 94.563), rotation=(90, -0, 0), size=0.67741, alpha=1
+  050. ID 1, position=(80.782, 0.003, 96.781), rotation=(90, -180, 180), size=0.53822, alpha=1
+  051. ID 1, position=(64.899, 0.003, 87.346), rotation=(90, -0, 0), size=0.65531, alpha=1
+  052. ID 1, position=(62.137, 0.003, 80.297), rotation=(90, -0, 0), size=0.66662, alpha=1
+  053. ID 1, position=(80.37, 0.003, 81.683), rotation=(90, -180, 180), size=0.62007, alpha=1
+  054. ID 2, position=(96.663, 0.0030001, 81.116), rotation=(90, -0, 0), size=0.26899, alpha=1
+  055. ID 1, position=(97.129, 0.003, 79.766), rotation=(90, -180, 180), size=0.55176, alpha=1
+  056. ID 3, position=(49.04, 0.006, 70.764), rotation=(90, -0, 0), size=0.37205, alpha=1
+  057. ID 1, position=(48.042, 0.003, 65.59), rotation=(90, -0, 0), size=0.58519, alpha=1
+  058. ID 2, position=(46.475, 0.003, 55.171), rotation=(90, -0, 0), size=0.28768, alpha=1
+  059. ID 1, position=(46.718, 0.003, 55.065), rotation=(90, -0, 0), size=0.65268, alpha=1
+  060. ID 1, position=(65.004, 0.003, 57.595), rotation=(90, -180, 180), size=0.55728, alpha=1
+  061. ID 1, position=(96.894, 0.003, 54.644), rotation=(90, -0, 0), size=0.65855, alpha=1
+  062. ID 3, position=(95.886, 0.003, 40.662), rotation=(90, -0, 0), size=0.32024, alpha=1
+  063. ID 3, position=(7.2973, 0.003, 32.157), rotation=(90, -180, 180), size=0.17607, alpha=1
+  064. ID 1, position=(7.5869, 0.003, 33.912), rotation=(90, -180, 180), size=0.55711, alpha=1
+  065. ID 1, position=(15.324, 0.003, 32.127), rotation=(90, -180, 180), size=0.53783, alpha=1
+  066. ID 1, position=(23.889, 0.003, 33.541), rotation=(90, -0, 0), size=0.65651, alpha=1
+  067. ID 1, position=(41.097, 0.003, 38.582), rotation=(90, -180, 180), size=0.56027, alpha=1
+  068. ID 3, position=(86.466, 0.003, 33.027), rotation=(90, -180, 180), size=0.13075, alpha=1
+  069. ID 1, position=(102.81, 0.003, 31.977), rotation=(90, -0, 0), size=0.62088, alpha=1
+  070. ID 3, position=(120.88, 0.006, 30.255), rotation=(90, -0, 0), size=0.31259, alpha=1
+  071. ID 2, position=(102.9, 0.003, 16.558), rotation=(90, -0, 0), size=0.34951, alpha=1
+  072. ID 1, position=(104.55, 0.003, 14.542), rotation=(90, -180, 180), size=0.54956, alpha=1
+  073. ID 1, position=(105.73, 0.0030004, 6.2518), rotation=(90, -0, 0), size=0.64916, alpha=1
+  074. ID 0, position=(31.635, 0.01, 104.21), rotation=(90, -180, 180), size=2.5, alpha=1
+
+EVENTS (77)
+-------------
+  001. alarm at (72, 0, 136), states=(1, 0, 1), extra=''
+  002. pocketdimension at (136, 0, 136), states=(0, 0, 0), extra='0'
+  003. 1048a at (104, 0, 128), states=(0, 0, 0), extra=''
+  004. room2storage at (48, 0, 128), states=(0, 0, 0), extra=''
+  005. endroom106 at (48, 0, 24), states=(0, 0, 0), extra=''
+  006. room2poffices2 at (104, 0, 24), states=(0, 0, 0), extra=''
+  007. room2fan at (40, 0, 104), states=(0, 0, 0), extra=''
+  008. room2elevator2 at (16, 0, 120), states=(0, 0, 0), extra=''
+  009. room2elevator at (88, 0, 104), states=(0, 0, 0), extra=''
+  010. room3storage at (48, 0, 104), states=(0, 0, 0), extra=''
+  011. tunnel2 at (64, 0, 72), states=(0, 0, 0), extra=''
+  012. room2offices2 at (8, 0, 16), states=(0, 0, 0), extra=''
+  013. room2closets at (96, 0, 128), states=(0, 0, 0), extra=''
+  014. room2cafeteria at (32, 0, 32), states=(1, 0, 0), extra=''
+  015. room2servers at (72, 0, 56), states=(0, 0, 0), extra=''
+  016. room3servers at (48, 0, 32), states=(0, 0, 0), extra=''
+  017. room3servers at (80, 0, 32), states=(0, 0, 0), extra=''
+  018. testroom173 at (24, 0, 128), states=(0, 0, 0), extra=''
+  019. room2tesla at (8, 0, 24), states=(0, 206.05, 140), extra=''
+  020. room2nuke at (64, 0, 88), states=(1, 0, 1), extra=''
+  021. coffin106 at (104, 0, 56), states=(3.219e+06, 0, 0), extra=''
+  022. checkpoint at (32, 0, 96), states=(0, 0, 0), extra=''
+  023. checkpoint at (48, 0, 96), states=(0, 0, 0), extra=''
+  024. checkpoint at (64, 0, 96), states=(0, 0, 0), extra=''
+  025. checkpoint at (80, 0, 96), states=(0, 0, 0), extra=''
+  026. checkpoint at (24, 0, 48), states=(0, 0, 0), extra=''
+  027. checkpoint at (40, 0, 48), states=(0, 0, 0), extra=''
+  028. checkpoint at (64, 0, 48), states=(0, 0, 0), extra=''
+  029. checkpoint at (96, 0, 48), states=(0, 0, 0), extra=''
+  030. room3door at (56, 0, 128), states=(0, 0, 0), extra=''
+  031. room3door at (24, 0, 56), states=(0, 0, 0), extra=''
+  032. 106victim at (64, 0, 104), states=(0, 0, 0), extra=''
+  033. 106sinkhole at (32, 0, 104), states=(1, 0, 0), extra=''
+  034. room079 at (120, 0, 80), states=(0, 0, 0), extra=''
+  035. room049 at (104, 0, 80), states=(0, 0, 0), extra=''
+  036. room012 at (56, 0, 120), states=(0, 0, 0), extra=''
+  037. room035 at (16, 0, 56), states=(0, 0, 0), extra=''
+  038. 008 at (80, 0, 72), states=(0, 0, 0), extra=''
+  039. room106 at (24, 0, 72), states=(0, 1, 0), extra=''
+  040. pj at (8, 0, 112), states=(0, 0, 0), extra=''
+  041. 914 at (120, 0, 128), states=(0, 0, 0), extra=''
+  042. buttghost at (96, 0, 40), states=(0, 0, 0), extra=''
+  043. toiletguard at (104, 0, 16), states=(0, 0, 0), extra=''
+  044. testroom at (64, 0, 64), states=(0, 0, 0), extra=''
+  045. room2tunnel at (56, 0, 80), states=(0, 0, 0), extra=''
+  046. room2ccont at (8, 0, 32), states=(0, 0, 0), extra=''
+  047. gateaentrance at (104, 0, 8), states=(0, 0, 0), extra=''
+  048. gatea at (136, 500, 8), states=(0, 0, 0), extra=''
+  049. exit1 at (8, 0, 8), states=(0, 0, 0), extra=''
+  050. room205 at (112, 0, 104), states=(0, 0, 0), extra=''
+  051. room860 at (88, 0, 32), states=(0, 0, 0), extra=''
+  052. room966 at (40, 0, 56), states=(0, 0, 0), extra=''
+  053. room1123 at (56, 0, 112), states=(0, 0, 0), extra=''
+  054. room2tesla at (88, 0, 128), states=(0, 206.05, 140), extra=''
+  055. room2tesla at (72, 0, 112), states=(0, 206.05, 140), extra=''
+  056. room2tesla at (104, 0, 104), states=(0, 206.05, 140), extra=''
+  057. room2tesla at (72, 0, 80), states=(0, 206.05, 140), extra=''
+  058. room2tesla at (32, 0, 56), states=(0, 206.05, 140), extra=''
+  059. room4tunnels at (64, 0, 80), states=(0, 0, 0), extra=''
+  060. dimension1499 at (8, 800, 0), states=(0, 0, 0), extra=''
+  061. room1162 at (16, 0, 128), states=(0, 0, 0), extra=''
+  062. room2scps2 at (72, 0, 120), states=(0, 0, 0), extra=''
+  063. room_gw at (24, 0, 32), states=(0, 0, 0), extra=''
+  064. room2sl at (32, 0, 120), states=(0, 0, 1), extra=''
+  065. medibay at (112, 0, 32), states=(0, 0, 0), extra=''
+  066. room2shaft at (96, 0, 72), states=(1, 0, 0), extra=''
+  067. room1lifts at (120, 0, 32), states=(0, 0, 0), extra=''
+  068. room2gw_b at (112, 0, 128), states=(0, 0, 0), extra=''
+  069. 096spawn at (64, 0, 56), states=(0, 0, 0), extra=''
+  070. 096spawn at (112, 0, 80), states=(0, 0, 0), extra=''
+  071. 096spawn at (32, 0, 88), states=(0, 0, 0), extra=''
+  072. 096spawn at (32, 0, 80), states=(0, 0, 0), extra=''
+  073. 096spawn at (88, 0, 56), states=(0, 0, 0), extra=''
+  074. 096spawn at (48, 0, 56), states=(0, 0, 0), extra=''
+  075. room2pit at (96, 0, 104), states=(0, 0, 0), extra=''
+  076. room2offices035 at (56, 0, 32), states=(0, 0, 0), extra=''
+  077. room1archive at (16, 0, 104), states=(2, 0, 0), extra=''
+
+ITEMS (131)
+------------
+  001. doc1162 (ID 139) at (19.372, 0.59375, 124.28), state=0, world item
+  002. doc1048 (ID 140) at (93.125, 0.6875, 130.88), state=0, world item
+  003. gasmask (ID 141) at (93.875, 0.6875, 130.88), state=0, world item
+  004. bat (ID 142) at (97.75, 0.6875, 130.88), state=0, world item
+  005. bat (ID 143) at (97.938, 0.6875, 130.85), state=0, world item
+  006. bat (ID 144) at (98.188, 0.6875, 130.89), state=0, world item
+  007. key1 (ID 145) at (93.062, 0.9375, 130.88), state=0, world item
+  008. clipboard (ID 146) at (98.812, 0.875, 130.88), state=0, contains doc1048a, animation=0
+  009. doc1048a (ID 147) at (26.875, 0.875, 125.19), state=0, picked up
+  010. key2 (ID 148) at (24.238, 0.53516, 131.57), state=0, world item
+  011. snav300 (ID 149) at (24.688, 1.0312, 129.22), state=20, world item
+  012. scp714 (ID 150) at (77.031, 0.85938, 130.16), state=0, world item
+  013. scp1025 (ID 151) at (77.039, 0.875, 125.84), state=0, world item
+  014. scp860 (ID 152) at (82.969, 0.69531, 125.78), state=0, world item
+  015. doc714 (ID 153) at (78.594, 1.125, 130.84), state=0, world item
+  016. doc427 (ID 154) at (82.484, 0.25781, 130.38), state=0, world item
+  017. doc939 (ID 155) at (49, 0.6875, 126.62), state=0, world item
+  018. bat (ID 156) at (49.75, 0.4375, 126.62), state=0, world item
+  019. emptycup (ID 157) at (49.125, 0.9375, 130.62), state=0, world item
+  020. key1 (ID 158) at (48.875, 0.9375, 130.62), state=0, world item
+  021. docRAND2 (ID 159) at (120.5, 0.89062, 124.27), state=0, world item
+  022. firstaid (ID 160) at (119.84, 0.4375, 124.25), state=0, world item
+  023. docL1 (ID 161) at (119.38, 0.625, 131.62), state=0, world item
+  024. doc012 (ID 162) at (55.781, -2.25, 118.41), state=0, world item
+  025. hand (ID 163) at (52.938, -1.95, 122.5), state=0, world item
+  026. scp1499 (ID 164) at (69.656, 0.6875, 120.89), state=0, world item
+  027. doc1499 (ID 165) at (68.719, 1.0156, 119.12), state=0, world item
+  028. doc500 (ID 166) at (67.5, 0.875, 118.69), state=0, world item
+  029. badge (ID 167) at (70.578, 0.019531, 117.2), state=0, world item
+  030. doc372 (ID 168) at (3.6719, 0.6875, 115.12), state=0, world item
+  031. radio (ID 169) at (4.3125, 0.4375, 115.12), state=80, world item
+  032. doc1123 (ID 170) at (57.996, 0.48828, 108.34), state=0, world item
+  033. scp1123 (ID 171) at (59.25, 0.64844, 115.06), state=0, world item
+  034. leaflet (ID 172) at (52.812, 2.75, 115.47), state=0, world item
+  035. gasmask (ID 173) at (57.785, 0.58594, 115.75), state=0, world item
+  036. mastercard (ID 174) at (18.625, 0.375, 102.43), state=0, world item
+  037. doc682 (ID 175) at (18.625, 0.375, 103.35), state=0, world item
+  038. bat (ID 176) at (18.625, 0.375, 104.76), state=0, world item
+  039. mastercard (ID 177) at (18.625, 0.75, 102.05), state=0, world item
+  040. doc079 (ID 178) at (18.625, 0.75, 103.72), state=0, world item
+  041. radio (ID 179) at (18.625, 0.75, 104.99), state=0, world item
+  042. clipboard (ID 180) at (18.625, 1.125, 101.77), state=0, animation=17
+  043. snav300 (ID 181) at (18.625, 1.125, 103.16), state=0, world item
+  044. clipboard (ID 182) at (18.625, 1.125, 104.87), state=0, animation=17
+  045. radio (ID 183) at (15.25, 0.375, 102.11), state=0, world item
+  046. doc939 (ID 184) at (15.25, 0.375, 103.6), state=0, world item
+  047. doc939 (ID 185) at (15.25, 0.375, 105.12), state=0, world item
+  048. doc079 (ID 186) at (15.25, 0.75, 102.23), state=0, world item
+  049. radio (ID 187) at (15.25, 0.75, 103.52), state=0, world item
+  050. doc682 (ID 188) at (15.25, 0.75, 105.01), state=0, world item
+  051. bat (ID 189) at (15.25, 1.125, 102.27), state=0, world item
+  052. doc1123 (ID 190) at (15.25, 1.125, 103.65), state=0, world item
+  053. doc1123 (ID 191) at (15.25, 1.125, 104.63), state=0, world item
+  054. hand2 (ID 192) at (57.031, -20.859, 100.28), state=0, world item
+  055. nvgoggles (ID 193) at (55.562, -21.469, 100.31), state=450, world item
+  056. docNDP (ID 194) at (61, 6.5781, 85), state=0, world item
+  057. vest (ID 195) at (60.312, 6.4531, 85.438), state=0, world item
+  058. docL6 (ID 196) at (57.5, 0.5625, 80.25), state=0, world item
+  059. scp513 (ID 197) at (95.875, 0.76562, 82.688), state=0, world item
+  060. docL3 (ID 198) at (98.875, 1, 80.188), state=0, world item
+  061. doc513 (ID 199) at (94.125, 0.40625, 79.312), state=0, world item
+  062. doc049 (ID 200) at (107.42, -13.016, 82.375), state=0, world item
+  063. key4 (ID 201) at (107.38, -13.328, 82), state=0, world item
+  064. firstaid (ID 202) at (105.06, -13.328, 78.496), state=0, world item
+  065. key5 (ID 203) at (12.18, -2.3125, 69.062), state=0, world item
+  066. doc106_2 (ID 204) at (14.266, -2.25, 70.375), state=0, world item
+  067. docRP (ID 205) at (13.871, -2.25, 73.047), state=0, world item
+  068. docL2 (ID 206) at (32.625, 0.125, 73.379), state=0, world item
+  069. hazmatsuit (ID 207) at (80.297, 0.5, 73.547), state=0, world item
+  070. doc008 (ID 208) at (80.957, 0.75, 70.562), state=0, world item
+  071. key3 (ID 209) at (91.629, 0.91016, 70.07), state=0, world item
+  072. firstaid (ID 210) at (91.957, 0.56641, 71.781), state=0, world item
+  073. bat (ID 211) at (88.461, 0.37891, 71), state=0, world item
+  074. bat (ID 212) at (91.855, 0.62891, 70.07), state=0, world item
+  075. eyedrops (ID 213) at (88.461, 0.87891, 71.5), state=0, world item
+  076. doc682 (ID 214) at (61.438, -4.6875, 64.062), state=0, world item
+  077. doc035ad (ID 215) at (13.75, 0.85938, 56.969), state=0, world item
+  078. radio (ID 216) at (13.25, 0.5, 53.875), state=0, world item
+  079. scp500 (ID 217) at (13.75, 0.875, 60.562), state=0, world item
+  080. scp148 (ID 218) at (13.484, 0.5, 54.594), state=0, world item
+  081. doc035 (ID 219) at (13.625, 0.40625, 60.562), state=0, world item
+  082. nvgoggles (ID 220) at (41.25, 0.5, 58.75), state=300, world item
+  083. doc895 (ID 221) at (102.81, 0.51953, 58.688), state=0, world item
+  084. key3 (ID 222) at (112.06, -5.6875, 55.062), state=0, world item
+  085. nvgoggles (ID 223) at (112.45, -5.6875, 54.906), state=400, world item
+  086. mysteriousnote (ID 224) at (61.125, 0.875, 37.875), state=0, world item
+  087. vest (ID 225) at (61.625, 0.4375, 39.875), state=0, world item
+  088. docIR106 (ID 226) at (61.25, 0.71484, 42.25), state=0, world item
+  089. docGonzales (ID 227) at (60.438, 0.6875, 40.625), state=0, world item
+  090. firstaid (ID 228) at (60.438, 0.4375, 41.312), state=0, world item
+  091. cup (ID 229) at (33.109, -0.73047, 33.984), state=1, drink='Orange Juice'
+  092. cup (ID 230) at (29.203, -0.73047, 26.484), state=1, drink='Coffee'
+  093. emptycup (ID 231) at (32.484, -0.73047, 34.109), state=0, world item
+  094. 25ct (ID 232) at (32.141, -1.3047, 33.746), state=0, world item
+  095. 25ct (ID 233) at (29.141, -1.3047, 26.496), state=0, world item
+  096. docDan (ID 234) at (6.4375, 4.0625, 32.449), state=0, world item
+  097. scp420j (ID 235) at (14.332, 1.5625, 38.938), state=0, world item
+  098. scp420j (ID 236) at (14.301, 1.5625, 39.062), state=0, world item
+  099. key5 (ID 237) at (14.488, 1.5312, 40.719), state=0, world item
+  100. docNDP (ID 238) at (14.547, 1.7188, 40.781), state=0, world item
+  101. radio (ID 239) at (15.5, 1.25, 40.75), state=0, world item
+  102. nvgoggles (ID 240) at (39.781, -2.5312, 37.072), state=200, world item
+  103. bat (ID 241) at (47.484, -1.4375, 29.469), state=0, world item
+  104. bat (ID 242) at (47.703, -1.4375, 29.469), state=0, world item
+  105. bat (ID 243) at (47.234, -1.4375, 29.469), state=0, world item
+  106. snav300 (ID 244) at (48.484, -1.4375, 29.469), state=20, world item
+  107. doc106 (ID 245) at (53.816, 0.56641, 33.578), state=0, world item
+  108. key2 (ID 246) at (55.719, 0.58984, 31.391), state=0, world item
+  109. snav300 (ID 247) at (52.312, 0.59766, 33.191), state=20, world item
+  110. docRAND1 (ID 248) at (54.188, 0.59766, 31.465), state=0, world item
+  111. note682 (ID 249) at (75.531, -0.94531, 35.871), state=0, world item
+  112. doc970 (ID 250) at (83.75, -1.75, 32.98), state=0, world item
+  113. gasmask (ID 251) at (83.727, -1.9688, 32.918), state=0, world item
+  114. log1 (ID 252) at (136, 30.2, 56), state=0, world item
+  115. log2 (ID 253) at (136, 30.2, 92), state=0, world item
+  116. log3 (ID 254) at (149.7, 30.2, 127.6), state=0, world item
+  117. doc8601 (ID 255) at (86.691, 0.6875, 34.625), state=0, world item
+  118. doc860 (ID 256) at (89.5, 0.6875, 36.5), state=0, world item
+  119. firstaid (ID 257) at (110.74, 0.75, 33.977), state=0, world item
+  120. syringe (ID 258) at (112.38, 0.39062, 33.301), state=0, world item
+  121. syringe (ID 259) at (112.2, 0.39062, 33.328), state=0, world item
+  122. docL4 (ID 260) at (106.69, 1, 24.062), state=0, world item
+  123. docL5 (ID 261) at (107.16, 1, 24.281), state=0, world item
+  124. docMSP (ID 262) at (101.57, 0.48828, 24.285), state=0, world item
+  125. key1 (ID 263) at (6.5625, -0.1875, 16.312), state=0, world item
+  126. doc895 (ID 264) at (4.875, -0.1875, 17.438), state=0, world item
+  127. doc860 (ID 265) at (4.875, -0.1875, 14.188), state=0, world item
+  128. snav300 (ID 266) at (6.6875, -0.1875, 14.125), state=28, world item
+  129. burntnote (ID 267) at (136, 0.5, 139.5), state=0, world item
+  130. docORI (ID 268) at (1, 1, 1), state=0, picked up, inventory slot 0
+  131. doc173 (ID 269) at (1, 1, 1), state=0, picked up, inventory slot 1
+
+ACHIEVEMENTS (0 unlocked / 38)
+----------------
+(none recorded)
+
+OTHER STATE
+-----------
+MTF timer: 0
+SCP-427 active/timer: False / 0
+Wearing SCP-714: False
+Camera fog far: 6
