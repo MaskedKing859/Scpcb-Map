@@ -6,6 +6,11 @@ underlying generation causes, not individual seeds or room coordinates. Keep
 this document updated whenever investigation, implementation, or verification
 changes.
 
+## Workflow boundary
+
+Do not run Git commands or change Git state (including staging, committing,
+branching, or changing remotes) unless the user explicitly asks.
+
 ## Current status
 
 - The game source reference is in `Reference/scpcb`, cloned from
@@ -42,11 +47,19 @@ changes.
   `map-tools.bat convert`; the converter accepts that layout extension instead
   of rejecting the save. `44` compares with zero room identity/rotation
   mismatches. Save `1` is fully decoded, with 95 saved and generated grid
-  rooms. Its coordinates, rotations, and inferred shapes all match. Its sole
-  identity mismatch is at `(14,13)`: the save records unknown vanilla template
-  ID `100`, while the generator has `room2c2` there at the same rotation.
-  Vanilla `rooms.ini` defines IDs `0..99`, so the saved template identity
-  cannot be determined from the available vanilla data.
+  rooms. Its coordinates, rotations, and inferred shapes all match. The
+  decoded save has a known `room012` at `(14,15)`, which matches the generated
+  room there. Its separate identity mismatch is at `(14,13)`: template ID
+  `100` is outside the vanilla `rooms.ini` IDs `0..99`, while the generator
+  has `room2c2` there at the same rotation. The user reports an SCP-012 room
+  for this map, but the available vanilla data cannot establish whether ID
+  `100` is that room; the matching custom room-list ordering is unavailable.
+- Save `4414` (numeric seed `312`) has 109 saved room records and 106 grid
+  rooms, matching the generator's 106 grid rooms. Its coordinates and
+  rotations match. The only difference is template identity at `(15,7)`:
+  save ID `101` is not present in the 100-entry vanilla reference room list,
+  while the generator has `room2ctunnel` there at the same rotation. The
+  reference data cannot identify a non-vanilla template ID.
 
 ## Work completed
 
@@ -263,9 +276,12 @@ available.
   save results were verified by the all-save comparator after the
   source-aligned forest correction.
 - Save `1`'s ID `100` is preserved by the sequential save decoder rather than
-  dropped by the older room-record walker. No available vanilla template maps
-  to that ID. Do not alias it to `room2c2` based only on the generated result;
-  exact identity parity needs the matching custom room list/template data.
+  dropped by the older room-record walker. A known `room012` at `(14,15)`
+  matches the generated map. The remaining mismatch is the separate ID `100`
+  record at `(14,13)` versus generated `room2c2`; the user reports an SCP-012
+  room for this map, but the available data does not prove that ID `100` names
+  that room. Do not hard-code an identity or seed-specific result without the
+  matching custom room list.
 
 ## Verification plan for the current saves
 
