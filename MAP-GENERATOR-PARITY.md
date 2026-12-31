@@ -6,6 +6,45 @@ underlying generation causes, not individual seeds or room coordinates. Keep
 this document updated whenever investigation, implementation, or verification
 changes.
 
+## Reference source policy
+
+- Always use the live SCP-CB-CPP source repository as the game reference:
+  `https://github.com/SCP-CB-CPP/scpcb.git`
+- The canonical checkout is `Reference/scpcb`.
+- Do not use or rely on the previously pinned `adc0023`/1.3.12.8 checkout for
+  future update checks. The old checkout has been moved outside the repository
+  as a backup.
+- At the time of this update, the live `dx9` branch resolves to commit
+  `bea4b72c94f1efc4e366ceb9d6862fac984c9877` and declares both
+  `VersionNumber` and `CompatibleNumber` as `1.3.12.9`.
+- Future game or event updates must be evaluated against the live checkout,
+  then pinned for parity if a stable release/tag is selected.
+
+## Planned addons and events
+
+- An opt-in addon/event layer may change selected map-generation elements.
+- It must be disabled by default so normal vanilla generation remains unchanged.
+- The implementation location is `Webserver/Events/<event>_<year>/`.
+- Folder names use `event_year`, for example `Christmas_2026`.
+- Each addon has `addon.properties` and optional `rooms.ini`.
+- `enabled=false` keeps an addon out of generation unless explicitly selected.
+- The map API accepts `event=<Event_Year>` and the JSON response reports active
+  event IDs through `events`.
+- Optional Java event modules implement
+  `ru.sooslick.scpcb.events.EventModule` and receive before/after generation hooks.
+- `Christmas_2026` is reserved as a disabled placeholder; it contains no room
+  templates or Java module until source-confirmed update files are provided.
+- Each addon should contain a manifest and optional overrides for room templates,
+  room placement, RNG/hooks, assets, events, item data, loading screens, and
+  update-specific generation flags.
+- Addons must not patch save-specific seeds or coordinates. They must describe
+  source-confirmed behavior and expose focused assertions.
+- Halloween and Christmas behavior must be separate presets. The live reference
+  already contains event-specific data and item assets, including Christmas and
+  Halloween sections in `Data/items.ini`.
+- `Christmas_2026` is reserved as an update/addon name, but no implementation
+  assumptions should be made until its source changes and assets are inspected.
+
 ## Workflow boundary
 
 Do not run Git commands or change Git state (including staging, committing,
@@ -13,10 +52,25 @@ branching, or changing remotes) unless the user explicitly asks.
 
 ## Current status
 
-- The game source reference is in `Reference/scpcb`, cloned from
-  `https://github.com/SCP-CB-CPP/scpcb.git` at commit `adc0023`. That checkout
-  reports game version `1.3.12.8`; the exact `v1.3.12.7.1` source tag
-  (`8660a56`) is now fetched locally for version-specific checks.
+- The repaired root `Seed_check.bat` delegates to
+  `Scripts\map-tools.bat parity`, accepts save names/paths as arguments, and no
+  longer clears the entered save name or recursively calls itself. It also
+  preserves the parity command's exit code.
+- Running it against the newly available `1111.cbsav` (game version
+  `1.3.12.9`, prompt `1111`, numeric seed `287`) revealed a save-parser suffix
+  of four zero bytes. The parser now accepts only this exact all-zero
+  four-byte suffix in addition to the previously supported layouts.
+- The `1111` comparison now completes: 105 saved records, 102 saved grid rooms,
+  102 generated rooms, and 37 room identity/rotation mismatches. The first
+  generation-order mismatch is at `(8,13)` (`room2_3` saved vs `room2`
+  generated); all inferred room shapes match. This is a newly checked save and
+  is not among the four previously verified current fixtures.
+- The canonical live game source reference is `Reference/scpcb`, cloned from
+  `https://github.com/SCP-CB-CPP/scpcb.git` on the `dx9` branch at commit
+  `bea4b72c94f1efc4e366ceb9d6862fac984c9877`. This checkout reports game
+  version `1.3.12.9`. Historical 1.3.12.7.1 and 1.3.12.8 evidence remains in
+  this document for save-compatibility investigations, but neither checkout is
+  the active source reference.
 - `Webserver` is now the canonical project, source, and runtime folder. Java
   modules, frontend assets, `scpcbFiles`, Maven configuration, and server
   settings live there. The former `Files` folder has been removed.
@@ -36,10 +90,10 @@ branching, or changing remotes) unless the user explicitly asks.
   mismatches originate in initial assignment or overlap resolution. That
   conclusion was incorrect. The source-confirmed forest RNG correction below
   brought all four current saves to exact parity.
-- The legacy verifier fixtures still report 32 and 42 map differences. Their
-  focused RNG assertions pass, but `Scripts\map-tools.bat verify` correctly exits
-  nonzero for these fixture mismatches; they are distinct from the four current
-  save files, all of which pass the save comparator.
+- `Scripts\map-tools.bat verify` compiles and runs focused, self-contained
+  generator assertions; it does not load map JSON fixtures.
+- The standalone legacy map fixtures report 32 and 42 map differences. They are
+  separate from current save comparisons and are not run by `verify`.
 - `ag25wla9` was not present in the default Steam Saves folder when retested,
   so its parity could not be rechecked with the sequential save decoder. Pass
   its full path to `parity` if the save is available elsewhere.
@@ -139,13 +193,14 @@ available.
 
 ### Repeatable Windows commands
 
-- `Scripts\map-tools.bat` is the only user-facing Windows script. Run
+- `Scripts\map-tools.bat` is the canonical Windows command launcher. Run
   `Scripts\map-tools.bat help` for the command list.
+- Root `Seed_check.bat [save-name or path] [--output]` is a compatibility
+  wrapper for the parity command.
 - `Scripts\map-tools.bat server` compiles and starts the map website/API.
 - `Scripts\map-tools.bat check` verifies that the homepage and map API respond.
 - `Scripts\map-tools.bat verify` compiles the canonical generator tests and runs
-  the focused RNG assertions. It exits nonzero for the known legacy fixture
-  mismatches.
+  focused assertions without loading map fixtures.
 - `Scripts\map-tools.bat parity [--output] [save-name or path ...]` health-checks the
   server, recompiles the canonical generator, and compares selected saves or
   every Steam save when no names are supplied. Bare save names resolve from the

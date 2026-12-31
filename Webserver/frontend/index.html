@@ -32,6 +32,12 @@
             </div>
             <div class="input-hint" id="seed-hint">Number in range 1, 2147483647</div>
             <div class="input-hint" id="blank-hint">Leave fields blank for random seed</div>
+            <div class="input-line">
+                <span><select id="event" aria-label="Map event addon">
+                    <option value="">Vanilla</option>
+                </select></span>
+                <span id="event-label">Event addon</span>
+            </div>
             <button id="generate" onclick="createMap()">CREATE MAP</button>
             <img id="loading-gif" src="load.gif" hidden/>
         </div>

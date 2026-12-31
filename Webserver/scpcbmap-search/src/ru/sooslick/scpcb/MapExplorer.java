@@ -138,6 +138,7 @@ public class MapExplorer {
         StringBuilder sb = new StringBuilder()
                 .append("{\"seedString\":\"").append(actualPrompt.replace("\\", "\\\\").replace("\"", "\\\""))
                 .append("\",\"seedValue\":").append(map.seed)
+                .append(",\"events\":").append(exportEvents())
                 .append(",\"state106\":").append(map.state106)
                 .append(",\"angle\":").append(map.playerAngle)
                 .append(",\"loadingScreen\":\"").append(map.loadingScreen)
@@ -174,6 +175,18 @@ public class MapExplorer {
         }
         sb.append("]}");
         return sb.toString();
+    }
+
+    private String exportEvents() {
+        StringBuilder json = new StringBuilder("[");
+        boolean comma = false;
+        for (String eventId : map.getOptions().getEnabledEvents()) {
+            if (comma)
+                json.append(",");
+            json.append("\"").append(eventId).append("\"");
+            comma = true;
+        }
+        return json.append("]").toString();
     }
 
     private static String escapeJson(String value) {

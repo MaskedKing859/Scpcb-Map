@@ -3,6 +3,8 @@ package ru.sooslick.scpcb.server;
 import com.sun.net.httpserver.HttpExchange;
 import ru.sooslick.scpcb.MapExplorer;
 import ru.sooslick.scpcb.SeedGenerator;
+import ru.sooslick.scpcb.events.EventRegistry;
+import ru.sooslick.scpcb.events.MapOptions;
 import ru.sooslick.scpcb.map.Map;
 
 import java.io.IOException;
@@ -63,7 +65,8 @@ public class ScpMapHandler extends AbstractRatedHandler {
         int seedNumber = method.apply(seed);
         System.out.printf("User prompt: %s (%s)%n", seed, seedNumber);
         try {
-            Map map = SeedGenerator.generateMap(seed, method);
+            MapOptions options = EventRegistry.resolveOptions(queryParams.get("event"));
+            Map map = SeedGenerator.generateMap(seedNumber, options);
             MapExplorer pf = new MapExplorer(seed, method.apply(seed), map);
             String out = pf.exportJson();
             answer(httpExchange, out, 200);

@@ -34,13 +34,20 @@ Requirements:
 The consolidated `Scripts\map-tools.bat` launcher compiles Java sources from this folder and
 uses `scpcbFiles` plus `frontend` for assets.
 
+The root-level `Seed_check.bat` is a compatibility wrapper for the parity
+command. Run `Seed_check.bat 1111` to compare one Steam save, or
+`Seed_check.bat 1111 --output` to print all room coordinates. Running it without
+arguments prompts for a save name.
+
 ### If you change map generator code
 
-Launch tests via `MapJsonVerifier` main method to quick check everything is OK. Tests are located in `scpcbmap-core` module.
+Run `Scripts\map-tools.bat verify` for focused, self-contained generator
+assertions. It does not load map JSON fixtures. Tests are located in
+`scpcbmap-core`.
 
 ### Updated game assets
 
-The room meshes synchronized with the current game source are adapted from SCP: Containment Breach by the SCP-CB-CPP project contributors, at [SCP-CB-CPP/scpcb](https://github.com/SCP-CB-CPP/scpcb/tree/adc0023). The source is licensed under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/); these adaptations are provided under this project's compatible CC BY-SA 4.0 license.
+The room meshes synchronized with the current game source are adapted from SCP: Containment Breach by the SCP-CB-CPP project contributors, at [SCP-CB-CPP/scpcb](https://github.com/SCP-CB-CPP/scpcb/tree/dx9). The source is licensed under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/); these adaptations are provided under this project's compatible CC BY-SA 4.0 license.
 
 ### Online seed previewer
 

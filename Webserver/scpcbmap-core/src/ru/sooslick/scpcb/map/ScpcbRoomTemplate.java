@@ -10,6 +10,11 @@ import java.util.List;
 import java.util.Map;
 import java.util.Comparator;
 import java.util.stream.Collectors;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.DirectoryStream;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.util.Properties;
 
 import static ru.sooslick.scpcb.map.Map.ROOM1;
 import static ru.sooslick.scpcb.map.Map.ROOM2;
@@ -25,6 +30,7 @@ public class ScpcbRoomTemplate {
 
     private String meshPath;
     public String name;
+    public String eventId;
     public String description;
     public int shape;
     public int[] zone = new int[5];
@@ -91,14 +97,38 @@ public class ScpcbRoomTemplate {
 
             roomTemplates.add(rt);
         });
+        loadEventRoomTemplates();
         roomTemplates.sort(Comparator.comparingInt((ScpcbRoomTemplate rt) -> rt.setRoomPriority).reversed());
     }
 
     public static ScpcbRoomTemplate findByName(String name) {
         return roomTemplates.stream()
-                .filter(rt -> rt.name.equals(name))
+                .filter(rt -> rt.eventId == null && rt.name.equals(name))
                 .findFirst()
                 .orElse(null);
+    }
+
+    public static ScpcbRoomTemplate findByName(String name, java.util.Set<String> enabledEvents) {
+        if (enabledEvents != null) {
+            for (String eventId : enabledEvents) {
+                ScpcbRoomTemplate eventTemplate = roomTemplates.stream()
+                        .filter(rt -> eventId.equals(rt.eventId) && rt.name.equals(name))
+                        .findFirst()
+                        .orElse(null);
+                if (eventTemplate != null)
+                    return eventTemplate;
+            }
+        }
+        return findByName(name);
+    }
+
+    public static List<ScpcbRoomTemplate> getTemplates(java.util.Set<String> enabledEvents) {
+        java.util.List<ScpcbRoomTemplate> templates = new LinkedList<>();
+        for (ScpcbRoomTemplate rt : roomTemplates) {
+            if (rt.eventId == null || (enabledEvents != null && enabledEvents.contains(rt.eventId)))
+                templates.add(rt);
+        }
+        return templates;
     }
 
     private static ScpcbRoomTemplate createRoomTemplate(String name, String meshpath, boolean disableOverlapCheck) {
@@ -111,34 +141,126 @@ public class ScpcbRoomTemplate {
         return rt;
     }
 
+    private static void loadEventRoomTemplates() {
+        Path eventsPath = Paths.get("Events").toAbsolutePath().normalize();
+        if (!Files.isDirectory(eventsPath))
+            return;
+
+        try (DirectoryStream<Path> directories = Files.newDirectoryStream(eventsPath)) {
+            for (Path eventDirectory : directories) {
+                if (!Files.isDirectory(eventDirectory))
+                    continue;
+                Path manifestPath = eventDirectory.resolve("addon.properties");
+                Path roomsPath = eventDirectory.resolve("rooms.ini");
+                if (!Files.isRegularFile(manifestPath) || !Files.isRegularFile(roomsPath))
+                    continue;
+
+                Properties manifest = new Properties();
+                manifest.load(Files.newBufferedReader(manifestPath, StandardCharsets.UTF_8));
+
+                String eventId = eventDirectory.getFileName().toString();
+                Map<String, Map<String, String>> eventRooms = readIniFile(roomsPath);
+                eventRooms.forEach((name, values) -> {
+                    String meshPath = values.get("mesh path");
+                    if (meshPath == null || meshPath.isBlank())
+                        return;
+
+                    ScpcbRoomTemplate template = createRoomTemplate(
+                            name.toLowerCase(),
+                            meshPath,
+                            getIniBool(values, "disableoverlapcheck")
+                    );
+                    template.eventId = eventId;
+                    template.description = values.getOrDefault("descr", "");
+                    applyShape(template, values);
+                    applyZones(template, values);
+                    template.commonness = getIniInt(values, "commonness");
+                    template.setRoom = getIniFloat(values, "set room", -1);
+                    template.setRoomPriority = getIniInt(values, "set room priority");
+                    template.disableDecals = getIniBool(values, "disabledecals");
+                    roomTemplates.add(template);
+                });
+            }
+        } catch (IOException e) {
+            throw new RuntimeException("error loading event room templates", e);
+        }
+    }
+
     private static Map<String, Map<String, String>> readIniFile() {
         try {
-            List<String> lines = Files.lines(Paths.get(ROOMS_INI))
-                    .map(String::trim)
-                    .filter(line -> !line.startsWith(";"))
-                    .collect(Collectors.toList());
-            Map<String, Map<String, String>> result = new LinkedHashMap<>();
-            String sectionName = "unknown";
-            Map<String, String> section = new LinkedHashMap<>();
-            for (String line : lines) {
-                if (line.trim().isEmpty())
-                    continue;
-                if (line.startsWith("[")) {
-                    if (section.size() > 0)
-                        result.put(sectionName, section);
-                    sectionName = line.substring(1, line.length() - 1);
-                    section = new HashMap<>();
-                } else {
-                    String[] kv = line.split("=", 2);
-                    section.put(kv[0].trim(), kv[1].trim());
-                }
-            }
-            if (section.size() > 0)
-                result.put(sectionName, section);
-            return result;
+            return readIniFile(Paths.get(ROOMS_INI));
         } catch (IOException e) {
             throw new RuntimeException("error parsing ini file " + ROOMS_INI, e);
         }
+    }
+
+    private static Map<String, Map<String, String>> readIniFile(Path iniPath) throws IOException {
+        List<String> lines = Files.lines(iniPath)
+                .map(String::trim)
+                .filter(line -> !line.startsWith(";"))
+                .collect(Collectors.toList());
+        Map<String, Map<String, String>> result = new LinkedHashMap<>();
+        String sectionName = "unknown";
+        Map<String, String> section = new LinkedHashMap<>();
+        for (String line : lines) {
+            if (line.trim().isEmpty())
+                continue;
+            if (line.startsWith("[")) {
+                if (section.size() > 0)
+                    result.put(sectionName, section);
+                sectionName = line.substring(1, line.length() - 1);
+                section = new HashMap<>();
+            } else {
+                String[] kv = line.split("=", 2);
+                section.put(kv[0].trim(), kv[1].trim());
+            }
+        }
+        if (section.size() > 0)
+            result.put(sectionName, section);
+        return result;
+    }
+
+    private static void applyShape(ScpcbRoomTemplate template, Map<String, String> values) {
+        String shape = values.getOrDefault("shape", "").toLowerCase();
+        switch (shape) {
+            case "room1", "1" -> template.shape = ROOM1;
+            case "room2", "2" -> template.shape = ROOM2;
+            case "room2c", "2c" -> template.shape = ROOM2C;
+            case "room3", "3" -> template.shape = ROOM3;
+            case "room4", "4" -> template.shape = ROOM4;
+        }
+    }
+
+    private static void applyZones(ScpcbRoomTemplate template, Map<String, String> values) {
+        for (int i = 0; i <= 4; i++)
+            template.zone[i] = getIniInt(values, "zone" + (i + 1));
+    }
+
+    private static int getIniInt(Map<String, String> values, String key) {
+        String value = values.get(key);
+        if (value == null)
+            return 0;
+        try {
+            return Integer.parseInt(value);
+        } catch (Exception e) {
+            return 0;
+        }
+    }
+
+    private static float getIniFloat(Map<String, String> values, String key, float defaultValue) {
+        String value = values.get(key);
+        if (value == null)
+            return defaultValue;
+        try {
+            return Float.parseFloat(value);
+        } catch (Exception e) {
+            return defaultValue;
+        }
+    }
+
+    private static boolean getIniBool(Map<String, String> values, String key) {
+        String value = values.get(key);
+        return value != null && Boolean.parseBoolean(value);
     }
 
     private static int getIniInt(String sectionName, String key) {

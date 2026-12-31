@@ -21,6 +21,7 @@ public class ServerMain {
             return;
         }
         server.createContext("/api/map", new ScpMapHandler());
+        server.createContext("/api/events", new ScpEventsHandler());
         server.createContext("/api/rank-seed", new ScpRankedSeedHandler());
         if (ServerProperties.FRONTEND_ENABLE)
             server.createContext("/", new ScpWebHandler());

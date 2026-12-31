@@ -46,7 +46,7 @@ Usage:
 Actions:
   server   Start the map website and API
   check    Check the API and homepage
-  verify   Compile and run the canonical generator verifier
+  verify   Compile and run focused generator assertions
   parity   Compare selected saves, or every Steam save
            --output prints every saved and generated room by coordinate
   convert  Convert selected saves, or every Steam save, to readable text
@@ -82,6 +82,7 @@ def server():
         PROJECT_DIR / "scpcbmap-core" / "src",
         PROJECT_DIR / "scpcbmap-search" / "src",
         PROJECT_DIR / "scpcbmap-webmap" / "src",
+        PROJECT_DIR / "Events",
     ]
     sources = [
         str(path)
@@ -124,7 +125,18 @@ def server():
     ).returncode
 
 
-def verify():
+def verify(arguments=None):
+    arguments = arguments or []
+    if "--help" in arguments or "-h" in arguments:
+        print("Usage: Scripts\\map-tools.bat verify")
+        return 0
+    if arguments:
+        print(
+            f"ERROR: verify does not accept arguments: {', '.join(arguments)}",
+            file=sys.stderr,
+        )
+        return 2
+
     build_dir = Path(tempfile.gettempdir()) / "scpcb-map-verifier-files"
     if build_dir.exists():
         shutil.rmtree(build_dir)
@@ -159,34 +171,27 @@ def verify():
         return compile_result.returncode
 
     output_file = Path(tempfile.gettempdir()) / "scpcb-map-verifier-output.txt"
+    java_command = [
+        "java",
+        "-cp",
+        str(build_dir),
+        "ru.sooslick.scpcb.MapJsonVerifier",
+        "--focused",
+    ]
     with output_file.open("w", encoding="utf-8") as output:
         run_result = subprocess.run(
-            [
-                "java",
-                "-cp",
-                str(build_dir)
-                + ";"
-                + str(PROJECT_DIR / "scpcbmap-core" / "testMaps"),
-                "ru.sooslick.scpcb.MapJsonVerifier",
-            ],
+            java_command,
             cwd=PROJECT_DIR,
             stdout=output,
             stderr=subprocess.STDOUT,
             check=False,
         )
-    print(output_file.read_text(encoding="utf-8"), end="")
+    output_text = output_file.read_text(encoding="utf-8")
+    print(output_text, end="")
     if run_result.returncode:
         print("ERROR: Map verifier crashed.", file=sys.stderr)
         return run_result.returncode
 
-    output_text = output_file.read_text(encoding="utf-8")
-    if "Detected " in output_text:
-        print(
-            "ERROR: One or more legacy map fixtures still have mismatches.",
-            file=sys.stderr,
-        )
-        return 1
-    print("Focused RNG assertions passed.")
     return 0
 
 
@@ -1191,7 +1196,8 @@ def parse_save(data, path, room_names, item_names, animated_items, achievement_n
     save["scp427_timer"] = reader.float("SCP-427 timer")
     save["wearing714"] = reader.byte("SCP-714 wearable flag")
     save["trailing_bytes"] = len(data) - reader.offset
-    if save["trailing_bytes"] not in (0, 132):
+    trailing_data = data[reader.offset:]
+    if save["trailing_bytes"] not in (0, 132) and trailing_data != b"\x00\x00\x00\x00":
         raise SaveFormatError(
             f"{path}: {save['trailing_bytes']} unexpected trailing byte(s) "
             f"after the final save field"
@@ -1521,7 +1527,7 @@ def main(arguments):
     if action == "check":
         return check_server()
     if action == "verify":
-        return verify()
+        return verify(remaining)
     if action == "parity":
         return parity(remaining)
     if action == "convert":

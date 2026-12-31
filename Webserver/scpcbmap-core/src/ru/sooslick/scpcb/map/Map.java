@@ -1,6 +1,9 @@
 package ru.sooslick.scpcb.map;
 
 import ru.sooslick.scpcb.BlitzRandom;
+import ru.sooslick.scpcb.events.EventModule;
+import ru.sooslick.scpcb.events.EventRegistry;
+import ru.sooslick.scpcb.events.MapOptions;
 
 import java.util.LinkedHashSet;
 import java.util.Set;
@@ -47,14 +50,23 @@ public class Map {
     public String loadingScreen;
 
     public int seed;
+    private final MapOptions options;
+    private final java.util.List<EventModule> eventModules;
 
     public Map(int seed) {
+        this(seed, new MapOptions());
+    }
+
+    public Map(int seed, MapOptions options) {
         this.seed = seed;
+        this.options = options == null ? new MapOptions() : options;
+        this.eventModules = EventRegistry.getActiveModules(this.options);
         createMap(seed);
     }
 
     private void createMap(int seed) {
         rng.bbSeedRnd(seed);
+        eventModules.forEach(module -> module.beforeGeneration(this));
         generateMaze();
         countRooms();
         forceRooms();
@@ -84,6 +96,11 @@ public class Map {
 
         findPDExitTunnel();
         reportOverlaps();
+        eventModules.forEach(module -> module.afterGeneration(this));
+    }
+
+    public MapOptions getOptions() {
+        return options;
     }
 
     private int getZone(int y) {
@@ -154,7 +171,7 @@ public class Map {
 
         if (name != null && name.length() > 0) {
             name = name.toLowerCase();
-            ScpcbRoomTemplate rt = ScpcbRoomTemplate.findByName(name);
+            ScpcbRoomTemplate rt = ScpcbRoomTemplate.findByName(name, options.getEnabledEvents());
             if (rt != null) {
                 r.roomTemplate = rt;
                 r.fill();
@@ -166,7 +183,7 @@ public class Map {
         }
 
         int temp = 0;
-        for (ScpcbRoomTemplate rt : ScpcbRoomTemplate.roomTemplates) {
+        for (ScpcbRoomTemplate rt : ScpcbRoomTemplate.getTemplates(options.getEnabledEvents())) {
 
             for (int i = 0; i <= 4; i++) {
                 if (rt.zone[i] == zone) {
@@ -180,7 +197,7 @@ public class Map {
 
         int randomRoom = rng.bbRand(1, temp);
         temp = 0;
-        for (ScpcbRoomTemplate rt : ScpcbRoomTemplate.roomTemplates) {
+        for (ScpcbRoomTemplate rt : ScpcbRoomTemplate.getTemplates(options.getEnabledEvents())) {
             for (int i = 0; i <= 4; i++) {
                 if (rt.zone[i] == zone && rt.shape == roomShape) {
                     temp += rt.commonness;
@@ -723,7 +740,7 @@ public class Map {
         mapRoom[Map.ROOM1][maxPositions[Map.ROOM1][2] - 2] = "exit1";
         mapRoom[Map.ROOM1][maxPositions[Map.ROOM1][2] - 1] = "gateaentrance";
 
-        for (ScpcbRoomTemplate template : ScpcbRoomTemplate.roomTemplates) {
+        for (ScpcbRoomTemplate template : ScpcbRoomTemplate.getTemplates(options.getEnabledEvents())) {
             if (template.setRoom < 0 || template.shape < Map.ROOM1 || template.shape > Map.ROOM4)
                 continue;
 

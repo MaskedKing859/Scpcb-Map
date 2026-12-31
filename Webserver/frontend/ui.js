@@ -100,6 +100,10 @@ function createMap() {
     else
         query+= "?random";
 
+    let eventId = document.getElementById("event").value;
+    if (eventId)
+        query += (query.includes("?") ? "&" : "?") + "event=" + encodeURIComponent(eventId);
+
     let xhr = new XMLHttpRequest();
 	xhr.onload = readMapResponse;
 	xhr.ontimeout = unableRequestMap;
@@ -510,28 +514,41 @@ function updateShareLink() {
        	searchParams.set("prompt", currentMap.seedString)
     else
         searchParams.set("seed", currentMap.seedValue);
+    if (currentMap.events && currentMap.events.length > 0)
+        searchParams.set("event", currentMap.events.join(","));
     link = window.location.origin + window.location.pathname + "?" + searchParams.toString();
 }
 
 function loadFromQuery() {
-    let params = window.location.search.substr(1);
-    if (!params)
-        return;
+    let params = new URLSearchParams(window.location.search);
+    let eventId = params.get("event");
+    if (eventId)
+        document.getElementById("event").value = eventId.split(",")[0];
 
-    let parts = params.split("&");
-    let kv = parts[0].split("=");
-    if (kv.length != 2)
-        return;
-
-    if ("seed" == kv[0]) {
-        document.getElementById("seed").value = decodeURIComponent(kv[1]);
+    if (params.has("seed")) {
+        document.getElementById("seed").value = params.get("seed");
         createMap();
-        return;
-    } else if ("prompt" == kv[0]) {
-        document.getElementById("prompt").value = decodeURIComponent(kv[1].replaceAll("+", "%20"));		// workaround for " " being encoded as "+" which is decoded as "+"
+    } else if (params.has("prompt")) {
+        document.getElementById("prompt").value = params.get("prompt");
         createMap();
-        return;
     }
 }
 
-loadFromQuery();
+function loadEvents() {
+    fetch("api/events")
+        .then(response => response.ok ? response.json() : [])
+        .then(events => {
+            let select = document.getElementById("event");
+            events.forEach(event => {
+                let option = document.createElement("option");
+                option.value = event.id;
+                option.textContent = event.name;
+                option.title = event.description;
+                select.appendChild(option);
+            });
+            loadFromQuery();
+        })
+        .catch(() => loadFromQuery());
+}
+
+loadEvents();

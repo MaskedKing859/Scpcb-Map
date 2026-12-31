@@ -95,6 +95,19 @@ public class MapJsonVerifier {
 
     // todo pipeline mvn test
     public static void main(String[] args) throws IOException {
+        if (args.length > 0 && "--focused".equals(args[0])) {
+            verifyFocusedAssertions();
+            return;
+        }
+        if (args.length > 0)
+            throw new IllegalArgumentException("Unknown verifier option: " + args[0]);
+
+        verifyFocusedAssertions();
+        new MapJsonVerifier("1312/1312-n790.json", "n790").test();
+        new MapJsonVerifier("1312/1312-453918283.json", 453918283).test();
+    }
+
+    private static void verifyFocusedAssertions() {
         verifyRoomTemplateExtents();
         verifyRoomExtentsShrinkOrder();
         verifyBlitzRandUsesSinglePrecision();
@@ -106,8 +119,7 @@ public class MapJsonVerifier {
         verifyRoom2Offices2RoomFill();
         verifyRoom2Offices3RoomFill();
         verifyRoom2GwBRoomFill();
-        new MapJsonVerifier("1312/1312-n790.json", "n790").test();
-        new MapJsonVerifier("1312/1312-453918283.json", 453918283).test();
+        System.out.println("Focused generator assertions passed.");
     }
 
     private static void verifyRoomTemplateExtents() {

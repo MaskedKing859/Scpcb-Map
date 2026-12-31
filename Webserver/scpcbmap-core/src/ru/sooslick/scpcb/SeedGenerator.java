@@ -1,6 +1,7 @@
 package ru.sooslick.scpcb;
 
 import ru.sooslick.scpcb.map.Map;
+import ru.sooslick.scpcb.events.MapOptions;
 
 import java.util.function.Function;
 
@@ -28,6 +29,10 @@ public class SeedGenerator {
      */
     public static Map generateMap(int randomSeed) {
         return new Map(randomSeed);
+    }
+
+    public static Map generateMap(int randomSeed, MapOptions options) {
+        return new Map(randomSeed, options);
     }
 
     /**
