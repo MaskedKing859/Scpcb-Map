@@ -451,6 +451,14 @@ function createAnnotation(name, x, y) {
         case "room2sroom": text = "K5"; break;
         case "room2shaft": text = "K3"; break;
         case "room2cafeteria": text = "294"; break;
+        case "start": text = "173"; break;
+        case "room205": text = "205"; break;
+        case "room3storage": text = "939"; break;
+        case "lockroom2": text = "096"; break;
+        case "room513": text = "513"; break;
+        case "room860": text = "860-1"; break;
+        case "pocketdimension": text = "106"; break;
+        case "dimension1499": text = "1499"; break;
     }
 
     if (text == null)
