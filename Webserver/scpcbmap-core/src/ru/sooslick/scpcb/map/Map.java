@@ -161,7 +161,7 @@ public class Map {
     }
 
     private ScpcbRoom createRoom(int zone, int roomShape, int x, int z, String name) {
-        ScpcbRoom r = new ScpcbRoom(rng, doors, options.getEnabledEvents());
+        ScpcbRoom r = new ScpcbRoom(rng, doors);
         r.shape = roomShape;
 
         r.zone = zone;
@@ -174,7 +174,7 @@ public class Map {
             ScpcbRoomTemplate rt = ScpcbRoomTemplate.findByName(name, options.getEnabledEvents());
             if (rt != null) {
                 r.roomTemplate = rt;
-                r.fill();
+                fillRoom(r);
             }
             // add light cones - seems no random here
             r.calcExtents();
@@ -203,7 +203,7 @@ public class Map {
                     temp += rt.commonness;
                     if (randomRoom > temp - rt.commonness && randomRoom <= temp) {
                         r.roomTemplate = rt;
-                        r.fill();
+                        fillRoom(r);
                         // add light cones - seems no random here
                         r.calcExtents();
 //                        System.out.println("Room " + r.roomTemplate.name + " at " + x + ", " + z);
@@ -215,6 +215,11 @@ public class Map {
 
         // unreachable return in normal scenario
         return r;
+    }
+
+    private void fillRoom(ScpcbRoom room) {
+        room.fill();
+        eventModules.forEach(module -> module.afterRoomFill(room));
     }
 
     private void preventRoomOverlaps() {

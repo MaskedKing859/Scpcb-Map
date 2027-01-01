@@ -12,7 +12,6 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.LinkedList;
 import java.nio.charset.StandardCharsets;
-import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -298,10 +297,15 @@ public class MapJsonVerifier {
         var christmasOptions = EventRegistry.resolveOptions("Christmas_2026");
         if (!christmasOptions.isEventEnabled("Christmas_2026"))
             throw new AssertionError("Christmas_2026 must be selectable by event ID");
-        ScpcbRoom christmasRoom = new ScpcbRoom(christmasActual, new ScpcbDoor.DoorFactory(christmasActual),
-                christmasOptions.getEnabledEvents());
+        ScpcbRoom christmasRoom = new ScpcbRoom(christmasActual, new ScpcbDoor.DoorFactory(christmasActual));
         christmasRoom.roomTemplate = ScpcbRoomTemplate.findByName("room4info");
         christmasRoom.fill();
+        var christmasModules = EventRegistry.getActiveModules(christmasOptions);
+        if (christmasModules.size() != 1
+                || !"Christmas_2026".equals(christmasModules.get(0).getEventId())) {
+            throw new AssertionError("Christmas_2026 must load its folder-owned event module");
+        }
+        christmasModules.get(0).afterRoomFill(christmasRoom);
 
         BlitzRandom christmasExpected = new BlitzRandom();
         christmasExpected.bbSeedRnd(seed);

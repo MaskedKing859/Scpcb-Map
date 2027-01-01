@@ -8,7 +8,6 @@ import java.io.FileInputStream;
 import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
-import java.util.Set;
 
 import static ru.sooslick.scpcb.map.Map.ROOM1;
 import static ru.sooslick.scpcb.map.Map.ROOM2;
@@ -38,7 +37,6 @@ public class ScpcbRoom {
 
     private final BlitzRandom rng;
     private final ScpcbDoor.DoorFactory doors;
-    private final Set<String> enabledEvents;
 
     public int zone;
     public double x, z;
@@ -60,13 +58,8 @@ public class ScpcbRoom {
     public ScpcbEvent linkedEventKeter;
 
     public ScpcbRoom(BlitzRandom rng, ScpcbDoor.DoorFactory doorFactory) {
-        this(rng, doorFactory, Collections.emptySet());
-    }
-
-    public ScpcbRoom(BlitzRandom rng, ScpcbDoor.DoorFactory doorFactory, Set<String> enabledEvents) {
         this.rng = rng;
         this.doors = doorFactory;
-        this.enabledEvents = enabledEvents;
     }
 
     public void fill() {
@@ -400,10 +393,6 @@ public class ScpcbRoom {
                 rng.bbRnd(0, 360);
                 break;
             case "room4info":
-                if (enabledEvents.contains("Christmas_2026")) {
-                    createItem();
-                    createItem();
-                }
                 break;
             case "room2scps":
                 doors.createDoor(true, 0);
@@ -970,8 +959,8 @@ public class ScpcbRoom {
             return pathy;
     }
 
-    protected void createItem() {
-        rng.bbRand(1, 360); // just rotation ._.
+    public void createItem() {
+        rng.bbRand(1, 360);
     }
 
     public String toString() {

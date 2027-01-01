@@ -2,6 +2,7 @@ import argparse
 import functools
 import json
 import math
+import os
 import re
 import shutil
 import struct
@@ -76,6 +77,30 @@ def check_server():
     except Exception as error:
         print(f"Map server check failed: {error}", file=sys.stderr)
         return 3
+
+
+def java_source_path():
+    source_dirs = [PROJECT_DIR / "scpcbmap-core" / "src"]
+    events_dir = PROJECT_DIR / "Events"
+    if events_dir.is_dir():
+        source_dirs.extend(
+            event_dir / "src"
+            for event_dir in sorted(events_dir.iterdir())
+            if (event_dir / "src").is_dir()
+        )
+    return os.pathsep.join(str(source_dir) for source_dir in source_dirs)
+
+
+def event_java_sources():
+    events_dir = PROJECT_DIR / "Events"
+    if not events_dir.is_dir():
+        return []
+    return [
+        str(path)
+        for event_dir in sorted(events_dir.iterdir())
+        if event_dir.is_dir()
+        for path in sorted(event_dir.rglob("*.java"))
+    ]
 
 
 def server():
@@ -157,18 +182,18 @@ def verify(arguments=None):
         / "scpcb"
         / "MapJsonVerifier.java"
     )
-    source_dir = PROJECT_DIR / "scpcbmap-core" / "src"
+    source_path = java_source_path()
     compile_result = subprocess.run(
         [
             "javac",
             "-encoding",
             "UTF-8",
             "-sourcepath",
-            str(source_dir),
+            source_path,
             "-d",
             str(build_dir),
             str(test_source),
-        ],
+        ] + event_java_sources(),
         cwd=PROJECT_DIR,
         check=False,
     )
@@ -463,7 +488,7 @@ def comparator_compile_generator():
         / "scpcb"
         / "MapJsonVerifier.java"
     )
-    source_path = PROJECT_DIR / "scpcbmap-core" / "src"
+    source_path = java_source_path()
     result = subprocess.run(
         [
             "javac",
@@ -474,7 +499,7 @@ def comparator_compile_generator():
             "-d",
             str(COMPARATOR_BUILD_DIR),
             str(test_source),
-        ],
+        ] + event_java_sources(),
         cwd=PROJECT_DIR,
         check=False,
     )
