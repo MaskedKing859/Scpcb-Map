@@ -13,6 +13,15 @@ The script compiles the map generator and HTTP server, then serves the frontend 
 read `scpcbFiles` and `server.properties`. This folder is the canonical source and runtime
 location: Java modules, frontend assets, map data, tests, and server configuration live here.
 
+### Build a portable Windows app
+
+Run `Scripts\package.bat` from the project root with JDK 17 or newer available. It creates
+`dist\SCPMap`, a portable app image containing `SCPMap.exe`, a Java runtime, and the required
+frontend, map assets, configuration, and event addons. It also creates
+`dist\SCPMap-portable.zip`. Launch `Start-Map.bat` from the extracted folder; it sets the
+required working directory and runs `SCPMap.exe`. Then open `http://localhost:1499/`.
+Use `Scripts\package.bat -Force` to replace a previous package.
+
 Change the port or API settings in `server.properties`. The server binds to all network
 interfaces; allow inbound traffic on the configured port only if you intend to expose it
 outside your computer.
