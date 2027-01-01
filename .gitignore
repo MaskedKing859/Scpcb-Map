@@ -1,4 +1,7 @@
 Save_Converted/**
 rmesh/**
 rmesh_extract/**
-rmesh_extract/
+Reference/scpcb/**
+Scripts/__pycache__/**
+.vscode/**
+.venv/**

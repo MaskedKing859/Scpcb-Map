@@ -32,3 +32,7 @@ templates use the same keys as `scpcbFiles/rooms.ini`, including `mesh path`,
 `set room priority`.
 
 Disabled addons are never included in vanilla weighted room selection.
+
+`Christmas_2026` is registered as an opt-in event. Select it in the map
+website's Event addon control to generate the Christmas-mode map; the default
+Vanilla selection does not enable its map-generation behavior.

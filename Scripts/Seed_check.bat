@@ -17,15 +17,15 @@ echo Please answer y or n.
 exit /b 2
 
 :run_arguments
-call "%~dp0Scripts\map-tools.bat" parity %*
+python "%~dp0map-tools.py" parity %*
 goto finish
 
 :run_verbose
-call "%~dp0Scripts\map-tools.bat" parity --output "%Save_File%"
+python "%~dp0map-tools.py" parity --output "%Save_File%"
 goto finish
 
 :run_concise
-call "%~dp0Scripts\map-tools.bat" parity "%Save_File%"
+python "%~dp0map-tools.py" parity "%Save_File%"
 goto finish
 
 :finish

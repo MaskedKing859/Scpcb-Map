@@ -5,7 +5,7 @@
 Requirements: JDK 17 or newer. Start the consolidated tool from the project root:
 
 ```powershell
-.\Scripts\map-tools.bat server
+python Scripts\map-tools.py server
 ```
 
 The script compiles the map generator and HTTP server, then serves the frontend and API at
@@ -31,17 +31,16 @@ Requirements:
 - Maven 3
 - Java 17
 
-The consolidated `Scripts\map-tools.bat` launcher compiles Java sources from this folder and
+The `Scripts\map-tools.py` launcher compiles Java sources from this folder and
 uses `scpcbFiles` plus `frontend` for assets.
 
-The root-level `Seed_check.bat` is a compatibility wrapper for the parity
-command. Run `Seed_check.bat 1111` to compare one Steam save, or
-`Seed_check.bat 1111 --output` to print all room coordinates. Running it without
-arguments prompts for a save name.
+Run `Scripts\Seed_check.bat 1111` to compare one Steam save, or
+`Scripts\Seed_check.bat 1111 --output` to print all room coordinates. Running it
+without arguments prompts for a save name.
 
 ### If you change map generator code
 
-Run `Scripts\map-tools.bat verify` for focused, self-contained generator
+Run `python Scripts\map-tools.py verify` for focused, self-contained generator
 assertions. It does not load map JSON fixtures. Tests are located in
 `scpcbmap-core`.
 

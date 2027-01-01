@@ -1,5 +1,6 @@
 package ru.sooslick.scpcb;
 
+import ru.sooslick.scpcb.events.EventRegistry;
 import ru.sooslick.scpcb.map.Map;
 import ru.sooslick.scpcb.map.MeshExtents;
 import ru.sooslick.scpcb.map.ScpcbDoor;
@@ -11,6 +12,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.LinkedList;
 import java.nio.charset.StandardCharsets;
+import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -272,6 +274,9 @@ public class MapJsonVerifier {
 
     private static void verifyRoom4InfoNormalModeRoomFill() {
         int seed = 356;
+        if (EventRegistry.resolveOptions((String) null).isEventEnabled("Christmas_2026"))
+            throw new AssertionError("Christmas_2026 must remain disabled by default");
+
         BlitzRandom actual = new BlitzRandom();
         actual.bbSeedRnd(seed);
         ScpcbRoom room = new ScpcbRoom(actual, new ScpcbDoor.DoorFactory(actual));
@@ -287,6 +292,28 @@ public class MapJsonVerifier {
 
         if (actual.getRndState() != expected.getRndState())
             throw new AssertionError("room4info must skip its Halloween-only item in normal mode");
+
+        BlitzRandom christmasActual = new BlitzRandom();
+        christmasActual.bbSeedRnd(seed);
+        var christmasOptions = EventRegistry.resolveOptions("Christmas_2026");
+        if (!christmasOptions.isEventEnabled("Christmas_2026"))
+            throw new AssertionError("Christmas_2026 must be selectable by event ID");
+        ScpcbRoom christmasRoom = new ScpcbRoom(christmasActual, new ScpcbDoor.DoorFactory(christmasActual),
+                christmasOptions.getEnabledEvents());
+        christmasRoom.roomTemplate = ScpcbRoomTemplate.findByName("room4info");
+        christmasRoom.fill();
+
+        BlitzRandom christmasExpected = new BlitzRandom();
+        christmasExpected.bbSeedRnd(seed);
+        for (int i = 0; i < Math.min(32, christmasRoom.roomTemplate.lightsAmount); i++) {
+            christmasExpected.bbRand(1, 360);
+            christmasExpected.bbRand(1, 10);
+        }
+        christmasExpected.bbRand(1, 360);
+        christmasExpected.bbRand(1, 360);
+
+        if (christmasActual.getRndState() != christmasExpected.getRndState())
+            throw new AssertionError("Christmas room4info must consume its two source item-rotation draws");
     }
 
     private static void verifyRoom2GwBRoomFill() {

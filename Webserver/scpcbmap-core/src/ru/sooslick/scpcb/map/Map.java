@@ -161,7 +161,7 @@ public class Map {
     }
 
     private ScpcbRoom createRoom(int zone, int roomShape, int x, int z, String name) {
-        ScpcbRoom r = new ScpcbRoom(rng, doors);
+        ScpcbRoom r = new ScpcbRoom(rng, doors, options.getEnabledEvents());
         r.shape = roomShape;
 
         r.zone = zone;

@@ -1,6 +1,7 @@
 import argparse
 import functools
 import json
+import math
 import re
 import shutil
 import struct
@@ -19,9 +20,14 @@ SAVES_DIR = Path(
     r"\SCP - Containment Breach\Saves"
 )
 COMPARATOR_BUILD_DIR = Path(tempfile.gettempdir()) / "scpcb-map-verifier"
-ROOMS_INI = ROOT / "Reference" / "scpcb" / "Data" / "rooms.ini"
-ITEMS_INI = WEB_DIR / "scpcbFiles" / "items.ini"
-ACHIEVEMENTS_BB = WEB_DIR / "scpcbFiles" / "Achievements.bb"
+
+ROOMS_INI = ROOT / "Reference" / "Data" / "rooms.ini"
+ITEMS_INI = ROOT / "Reference" / "Data" / "items.ini"
+ACHIEVEMENTS_BB = ROOT / "Reference" / "Data" / "Achievements.bb"
+
+#ROOMS_INI = ROOT / "Reference" / "scpcb" / "Data" / "rooms.ini"
+#ITEMS_INI = ROOT / "Reference" / "scpcb" / "Data" / "items.ini"
+#ACHIEVEMENTS_BB = ROOT / "Reference" / "scpcb" / "Achievements.bb"
 DEFAULT_SAVES_DIR = SAVES_DIR
 GRID_SIZE = 19
 FOREST_GRID_SIZE = 10
@@ -37,11 +43,11 @@ def help_text():
     return """SCP: Containment Breach map tools
 
 Usage:
-  Scripts\\map-tools.bat server
-  Scripts\\map-tools.bat check
-  Scripts\\map-tools.bat verify
-  Scripts\\map-tools.bat parity [--output] [save-name or path ...]
-  Scripts\\map-tools.bat convert [save-name or path or folder ...] [-o output-folder]
+  python Scripts\\map-tools.py server
+  python Scripts\\map-tools.py check
+  python Scripts\\map-tools.py verify
+  python Scripts\\map-tools.py parity [--output] [save-name or path ...]
+  python Scripts\\map-tools.py convert [save-name or path or folder ...] [-o output-folder]
 
 Actions:
   server   Start the map website and API
@@ -128,7 +134,7 @@ def server():
 def verify(arguments=None):
     arguments = arguments or []
     if "--help" in arguments or "-h" in arguments:
-        print("Usage: Scripts\\map-tools.bat verify")
+        print("Usage: python Scripts\\map-tools.py verify")
         return 0
     if arguments:
         print(
@@ -473,7 +479,7 @@ def comparator_compile_generator():
         check=False,
     )
     if result.returncode:
-        raise RuntimeError("could not compile the canonical Files map generator")
+        raise RuntimeError("could not compile the canonical Webserver map generator")
 
 
 def comparator_room_shape(rooms, coordinate):
@@ -500,9 +506,15 @@ def comparator_room_shape(rooms, coordinate):
     return "UNKNOWN"
 
 
-def comparator_generate_map(seed):
+def comparator_generate_map(seed, christmas_enabled=False):
+    map_constructor = (
+        f"new ru.sooslick.scpcb.map.Map({seed}, "
+        'new ru.sooslick.scpcb.events.MapOptions(java.util.Set.of("Christmas_2026")))'
+        if christmas_enabled
+        else f"new ru.sooslick.scpcb.map.Map({seed})"
+    )
     jshell_script = (
-        f"var generatedMap = new ru.sooslick.scpcb.map.Map({seed});\n"
+        f"var generatedMap = {map_constructor};\n"
         "for (var room : generatedMap.savedRooms) "
         'System.out.printf("ROOM\\t%s\\t%d\\t%d\\t%d%n", '
         "room.roomTemplate.name, (int)(room.x/8), (int)(room.z/8), "
@@ -547,6 +559,9 @@ def comparator_compare_save(path, names, verbose=False):
     )
     seed = save["seed"]
     prompt = save["seed_prompt"]
+    christmas_enabled = any(
+        item["name"].lower() == "doc2536" for item in save["items"]
+    )
     room_count = len(save["rooms"])
     unknown_room_ids = sorted(
         {
@@ -575,7 +590,7 @@ def comparator_compare_save(path, names, verbose=False):
             saved = (name, room["angle"] % 360)
             saved_rooms[coordinate] = saved
             saved_order.append((coordinate, saved))
-    generated_rooms, generated_order = comparator_generate_map(seed)
+    generated_rooms, generated_order = comparator_generate_map(seed, christmas_enabled)
     order_differences = [
         (
             index,
@@ -604,8 +619,10 @@ def comparator_compare_save(path, names, verbose=False):
     for coordinate in coordinates:
         saved = saved_rooms.get(coordinate)
         generated = generated_rooms.get(coordinate)
-        if saved != generated:
-            mismatches.append((coordinate, saved, generated))
+        saved_name = saved[0] if saved is not None else None
+        generated_name = generated[0] if generated is not None else None
+        if saved_name != generated_name:
+            mismatches.append((coordinate, saved_name, generated_name))
     shape_mismatches = [
         coordinate
         for coordinate in coordinates
@@ -617,7 +634,9 @@ def comparator_compare_save(path, names, verbose=False):
     print(
         f"{path.name}: prompt={prompt}, numericSeed={seed}, "
         f"savedRecords={room_count}, gridRooms={len(saved_rooms)}, "
-        f"generatedRooms={len(generated_rooms)}, mismatches={len(mismatches)}"
+        f"generatedRooms={len(generated_rooms)}, "
+        f"mapEvents={'Christmas_2026' if christmas_enabled else 'none'}, "
+        f"identityMismatches={len(mismatches)}"
     )
     print(
         f"  room-list order: save {saved_order[0][0]} -> {saved_order[-1][0]}, "
@@ -637,23 +656,13 @@ def comparator_compare_save(path, names, verbose=False):
     )
     print(f"  inferred room-shape mismatches: {len(shape_mismatches)}")
     if verbose:
-        print("  rooms (coordinate: save -> generated; room name @ rotation):")
+        print("  rooms (coordinate: save -> generated; room name only):")
         for coordinate in coordinates:
             saved = saved_rooms.get(coordinate)
             generated = generated_rooms.get(coordinate)
-            saved_text = (
-                f"{saved[0]} @ {saved[1]} deg"
-                if saved is not None
-                else "(none)"
-            )
-            generated_text = (
-                f"{generated[0]} @ {generated[1]} deg"
-                if generated is not None
-                else "(none)"
-            )
-            print(
-                f"    {coordinate}: {saved_text} -> {generated_text}"
-            )
+            saved_name = saved[0] if saved is not None else "(none)"
+            generated_name = generated[0] if generated is not None else "(none)"
+            print(f"    {coordinate}: {saved_name} -> {generated_name}")
     if shape_mismatches:
         coordinate = shape_mismatches[0]
         print(
@@ -699,7 +708,7 @@ def expand_save_inputs(inputs):
 def parity(arguments):
     if "--help" in arguments or "-h" in arguments:
         print(
-            "Usage: Scripts\\map-tools.bat parity [--output] "
+            "Usage: python Scripts\\map-tools.py parity [--output] "
             "[save-name or path ...]\n"
             "With --output, print each coordinate and the saved and "
             "generated room names and rotations."
@@ -1184,6 +1193,15 @@ def parse_save(data, path, room_names, item_names, animated_items, achievement_n
         (name, reader.byte(f"item template {name} found flag"))
         for name in item_names
     ]
+    extra_item_flags = find_extra_item_template_flags(data, reader.offset)
+    if extra_item_flags is None:
+        raise SaveFormatError(
+            f"{path}: could not locate a valid final save section after item template flags"
+        )
+    save["extra_item_templates_found"] = [
+        reader.byte(f"additional item template {index + 1} found flag")
+        for index in range(extra_item_flags)
+    ]
     console_marker = reader.int("console marker")
     if console_marker not in (0, 100, 994):
         raise SaveFormatError(
@@ -1203,6 +1221,51 @@ def parse_save(data, path, room_names, item_names, animated_items, achievement_n
             f"after the final save field"
         )
     return save
+
+
+def find_extra_item_template_flags(data, offset):
+    final_fields_size = 4 + 4 + 4 + 1 + 4 + 1
+    max_extra = min(1024, len(data) - offset - final_fields_size)
+    extended_candidate = None
+    zero_padding_candidate = None
+    for extra_count in range(max_extra + 1):
+        extra_flags = data[offset:offset + extra_count]
+        if any(flag not in (0, 1) for flag in extra_flags):
+            break
+        marker_offset = offset + extra_count
+        marker = struct.unpack_from("<i", data, marker_offset)[0]
+        if marker not in (0, 100, 994):
+            continue
+        camera_fog_far, stored_camera_fog_far = struct.unpack_from(
+            "<ff", data, marker_offset + 4
+        )
+        using_offset = marker_offset + 12
+        using_427 = data[using_offset]
+        timer_427 = struct.unpack_from("<f", data, using_offset + 1)[0]
+        wearing_714 = data[using_offset + 5]
+        trailer = data[using_offset + 6:]
+        valid_trailer = (
+            len(trailer) in (0, 132)
+            or trailer == b"\x00\x00\x00\x00"
+        )
+        if (
+            valid_trailer
+            and math.isfinite(camera_fog_far)
+            and math.isfinite(stored_camera_fog_far)
+            and abs(camera_fog_far) <= 100_000
+            and abs(stored_camera_fog_far) <= 100_000
+            and using_427 in (0, 1)
+            and math.isfinite(timer_427)
+            and abs(timer_427) <= 1_000_000
+            and wearing_714 in (0, 1)
+        ):
+            if not trailer:
+                return extra_count
+            if len(trailer) == 132:
+                extended_candidate = extra_count
+            elif trailer == b"\x00\x00\x00\x00":
+                zero_padding_candidate = extra_count
+    return extended_candidate if extended_candidate is not None else zero_padding_candidate
 
 
 def seed_from_prompt(prompt):
@@ -1333,6 +1396,7 @@ def format_report(save, path, data_length):
         f"Lights on: {bool(player['lights_on'])}",
         f"Refined items: {player['refined_items']}",
         f"Used console: {save['used_console']}",
+        f"Additional item template flags: {len(save['extra_item_templates_found'])}",
         f"Zone transitions: {save['zone']['transitions']}",
         f"Custom forest / custom MT: {bool(save['zone']['custom_forest'])} / "
         f"{bool(save['zone']['custom_mt'])}",

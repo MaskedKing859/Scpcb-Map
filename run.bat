@@ -1,3 +1,3 @@
 @echo off
-call Scripts\map-tools.py server
+python "%~dp0Scripts\map-tools.py" server
 pause
